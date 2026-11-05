@@ -3,237 +3,155 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Infogérance avec Datto RMM, Mathis Lemarié</title>
-  <meta name="description" content="Projet d'infogérance réalisé chez SIPCO : supervision à distance du parc informatique d'un client avec Datto RMM." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <title>Infogérance avec Datto RMM, projet de Mathis Lemarié</title>
+  <meta name="description" content="Projet réalisé chez SIPCO : supervision et maintenance à distance du parc informatique de clients professionnels avec Datto RMM, dont 83 appareils chez AJUP." />
+  <link rel="canonical" href="https://ekipadonf.github.io/portfolio-e5/projet-datto.html" />
+  <meta name="theme-color" content="#eef1ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1715" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
-    :root {
-      --paper: #f3f4f1;
-      --ink: #16302a;
-      --ink-soft: #5e6b66;
-      --line: #d3d9d4;
-      --tint: #e6eae4;
-      --link: #3b4cca;
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://ekipadonf.github.io/portfolio-e5/projet-datto.html" />
+  <meta property="og:title" content="Infogérance avec Datto RMM, projet de Mathis Lemarié" />
+  <meta property="og:description" content="Supervision à distance du parc informatique de clients professionnels chez SIPCO." />
+  <meta property="og:image" content="https://ekipadonf.github.io/portfolio-e5/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-      --gutter: clamp(1.25rem, 4vw, 3rem);
-      --max: 1120px;
-    }
-
-    body {
-      font-family: "Schibsted Grotesk", system-ui, sans-serif;
-      background: linear-gradient(160deg, #b9e6c9 0%, #a8b6f7 55%, #f9c6ad 100%) fixed;
-      color: var(--ink);
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
-    a:hover { color: var(--link); }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
-
-    img { max-width: 100%; display: block; }
-    .fond { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
-
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding-top: 1.75rem;
-      font-size: 0.95rem;
-    }
-    .top .name { font-weight: 600; text-decoration: none; }
-    .top .back { color: var(--ink-soft); text-decoration: none; }
-    .top .back:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--link); }
-
-    .intro { padding: clamp(4rem, 12vh, 7rem) 0 clamp(3rem, 8vh, 5rem); }
-    .intro .context { color: var(--ink-soft); margin-bottom: 1rem; }
-    .intro h1 {
-      font-size: clamp(2.2rem, 5.5vw, 4.25rem);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      max-width: 16ch;
-    }
-    .intro p.lead { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.4; max-width: 36ch; margin-top: 1.5rem; color: var(--ink-soft); }
-
-    .part {
-      display: grid;
-      grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.6fr);
-      gap: 2rem clamp(2rem, 6vw, 6rem);
-      padding: clamp(3rem, 8vh, 5rem) 0;
-    }
-    .part > h2 {
-      position: sticky;
-      top: 2rem;
-      align-self: start;
-      font-size: clamp(1.4rem, 2.2vw, 1.8rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-    .body > * + * { margin-top: 1.25rem; }
-    .body p { max-width: 62ch; }
-
-    .pairs { display: grid; grid-template-columns: 11rem 1fr; gap: 0.9rem 1.5rem; }
-    .pairs dt { color: var(--ink-soft); }
-    .pairs dd { margin: 0; max-width: 52ch; }
-
-    /* Captures d'écran pleine largeur, légende en dessous */
-    figure { margin: 0; }
-    figure + figure { margin-top: 2.5rem; }
-    figure button { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; }
-    figure img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
-    figcaption { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.6rem; }
-
-    .lightbox {
-      display: none; position: fixed; inset: 0; z-index: 10;
-      background: rgba(22, 48, 42, 0.92);
-      align-items: center; justify-content: center;
-      cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 4px; }
-
-    footer { padding: 4rem 0 3rem; color: var(--ink-soft); font-size: 0.95rem; }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-    footer a { text-decoration: none; }
-
-    @media (max-width: 760px) {
-      .part { grid-template-columns: 1fr; gap: 1.25rem; }
-      .part > h2 { position: static; }
-      .pairs { grid-template-columns: 1fr; gap: 0.1rem; }
-      .pairs dd { margin-bottom: 0.9rem; }
-    }
-  </style>
+  <script>(function () { var d = document.documentElement, t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; d.dataset.theme = t; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim"); })();</script>
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <header class="wrap top">
-    <a class="back" href="index.html#projets">Retour aux projets</a>
-    <a class="name" href="index.html">Mathis Lemarié</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="index.html#projets">Retour aux projets</a>
+      <a class="name" href="index.html">Mathis Lemarié</a>
+      <button class="theme-toggle" type="button" aria-label="Mode sombre" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="wrap intro">
+  <main id="contenu">
+    <section class="wrap project-hero">
       <p class="context">Projet réalisé chez SIPCO en 2025</p>
-      <h1>Infogérance avec Datto RMM</h1>
+      <h1 class="vt-datto">Infogérance avec Datto RMM</h1>
       <p class="lead">Mise en place et gestion à distance du parc informatique de clients professionnels.</p>
     </section>
 
-    <section class="wrap part">
-      <h2>Contexte</h2>
-      <div class="body">
-        <p>
-          L'infogérance consiste à confier la gestion et la supervision du parc informatique d'une entreprise à un prestataire externe.
-          Chez SIPCO, cela passe par la plateforme <strong>Datto RMM</strong> (Remote Monitoring and Management), qui permet de surveiller,
-          gérer et maintenir à distance tous les appareils des clients.
-        </p>
-        <p>
-          Pour chaque client, la première étape est de <strong>recenser tous ses appareils</strong> (ordinateurs portables, tours, serveurs)
-          puis de les enregistrer dans Datto sous le nom de l'entreprise. Une fois l'agent installé sur chaque machine,
-          toute la supervision se fait depuis une seule console.
-        </p>
-      </div>
-    </section>
+    <div class="wrap">
+      <div class="blocks">
+        <div class="block s7">
+          <h3>Contexte</h3>
+          <p>
+            L'infogérance consiste à confier la gestion et la supervision du parc informatique d'une entreprise à un prestataire externe.
+            Chez SIPCO, cela passe par la plateforme <strong>Datto RMM</strong> (Remote Monitoring and Management), qui permet de surveiller,
+            gérer et maintenir à distance tous les appareils des clients.
+          </p>
+          <p>
+            Pour chaque client, la première étape est de <strong>recenser tous ses appareils</strong> (ordinateurs portables, tours, serveurs)
+            puis de les enregistrer dans Datto sous le nom de l'entreprise. Une fois l'agent installé sur chaque machine,
+            toute la supervision se fait depuis une seule console.
+          </p>
+        </div>
 
-    <section class="wrap part">
-      <h2>Un exemple : AJUP</h2>
-      <div class="body">
-        <p>
-          <strong>AJUP</strong> est l'un des plus gros clients de SIPCO, avec <strong>83 appareils</strong> infogérés.
-          Chaque machine est référencée dans Datto avec son nom, son type, son utilisateur et son système d'exploitation.
-          La vue du parc montre d'un coup d'œil le statut de chaque appareil, sa version de Windows et son niveau de mise à jour.
-        </p>
-        <figure>
-          <button type="button" aria-label="Agrandir la vue du parc"><img src="assets/img/Datto_RMM_Parc_AJUP_anonymise.png" alt="Vue du parc AJUP dans Datto RMM" /></button>
-          <figcaption>La liste des 83 appareils d'AJUP dans Datto RMM (données anonymisées)</figcaption>
+        <div class="block ink s5">
+          <h3>Un exemple : AJUP</h3>
+          <p class="stat">83</p>
+          <p>
+            appareils infogérés chez AJUP, l'un des plus gros clients de SIPCO. Chaque machine est référencée avec son nom,
+            son type, son utilisateur et son système d'exploitation.
+          </p>
+        </div>
+
+        <figure class="block figure">
+          <button type="button" aria-label="Agrandir la vue du parc">
+            <img src="assets/img/Datto_RMM_Parc_AJUP_anonymise.jpg" alt="Liste des 83 appareils d'AJUP dans Datto RMM, avec leur statut et leur version de Windows" width="1800" height="930" decoding="async" />
+          </button>
+          <figcaption>La vue du parc : statut de chaque appareil, version de Windows et niveau de mise à jour (données anonymisées).</figcaption>
         </figure>
-        <figure>
-          <button type="button" aria-label="Agrandir la fiche appareil"><img src="assets/img/Datto_RMM_Fiche_AJUP_anonymise.png" alt="Fiche détaillée d'un appareil dans Datto RMM" /></button>
-          <figcaption>La fiche détaillée d'un poste</figcaption>
+
+        <div class="block s6">
+          <h3>Comment fonctionne Datto RMM</h3>
+          <p>
+            Datto RMM est une plateforme dans le cloud. Un <strong>agent</strong> installé sur chaque appareil envoie en temps réel
+            les informations de la machine vers une console centrale, accessible depuis n'importe où.
+          </p>
+          <dl class="pairs stack">
+            <dt>Inventaire</dt><dd>Marque, modèle, processeur, mémoire, stockage et numéro de série sont relevés dès l'installation de l'agent.</dd>
+            <dt>Supervision</dt><dd>L'état de chaque appareil, les alertes matérielles et l'usage des ressources sont visibles immédiatement.</dd>
+            <dt>Mises à jour</dt><dd>Datto affiche l'état de Windows Update sur chaque machine et permet de déployer les mises à jour à distance.</dd>
+            <dt>Prise en main</dt><dd>On peut se connecter directement à un appareil pour régler un problème sans se déplacer.</dd>
+            <dt>Alertes</dt><dd>Chaque incident déclenche une alerte qui peut devenir un ticket d'intervention.</dd>
+          </dl>
+        </div>
+
+        <div class="block s6">
+          <h3>Ce que montre la fiche d'un appareil</h3>
+          <dl class="pairs stack">
+            <dt>Identification</dt><dd>Nom de l'appareil, utilisateur, client, dernière connexion de l'agent.</dd>
+            <dt>Système</dt><dd>Version de Windows, architecture, date d'installation, version du noyau.</dd>
+            <dt>Matériel</dt><dd>Fabricant, modèle, processeur, mémoire, espace disque, résolution d'écran.</dd>
+            <dt>Réseau</dt><dd>Adresse IP locale, adresse MAC, nom de domaine.</dd>
+            <dt>Sécurité</dt><dd>État de l'antivirus, date de la dernière sauvegarde, état des mises à jour.</dd>
+            <dt>Garantie</dt><dd>Date de fin de garantie, retrouvée automatiquement à partir du numéro de série.</dd>
+          </dl>
+        </div>
+
+        <figure class="block figure">
+          <button type="button" aria-label="Agrandir la fiche appareil">
+            <img src="assets/img/Datto_RMM_Fiche_AJUP_anonymise.jpg" alt="Fiche détaillée d'un poste dans Datto RMM : système, matériel, réseau et sécurité" width="1667" height="890" loading="lazy" decoding="async" />
+          </button>
+          <figcaption>La fiche détaillée d'un poste.</figcaption>
         </figure>
-      </div>
-    </section>
 
-    <section class="wrap part">
-      <h2>Fonctionnement</h2>
-      <div class="body">
-        <p>
-          Datto RMM est une plateforme dans le cloud. Un <strong>agent</strong> installé sur chaque appareil envoie en temps réel
-          les informations de la machine vers une console centrale, accessible depuis n'importe où.
-        </p>
-        <dl class="pairs">
-          <dt>Inventaire</dt><dd>Marque, modèle, processeur, mémoire, stockage et numéro de série sont relevés dès l'installation de l'agent.</dd>
-          <dt>Supervision</dt><dd>L'état de chaque appareil (en ligne ou non), les alertes matérielles et l'usage des ressources sont visibles immédiatement.</dd>
-          <dt>Mises à jour</dt><dd>Datto affiche l'état de Windows Update sur chaque machine et permet de déployer les mises à jour à distance.</dd>
-          <dt>Prise en main</dt><dd>On peut se connecter directement à un appareil pour régler un problème sans se déplacer.</dd>
-          <dt>Alertes</dt><dd>Chaque incident déclenche une alerte qui peut devenir un ticket d'intervention.</dd>
-        </dl>
-      </div>
-    </section>
+        <div class="block s7">
+          <h3>Ce que j'en retiens</h3>
+          <p>
+            Ce projet m'a montré concrètement comment un prestataire gère le parc informatique de ses clients
+            avec des outils professionnels de supervision à distance.
+          </p>
+        </div>
 
-    <section class="wrap part">
-      <h2>La fiche appareil</h2>
-      <div class="body">
-        <p>La fiche d'un appareil rassemble tout ce dont le technicien a besoin :</p>
-        <dl class="pairs">
-          <dt>Identification</dt><dd>Nom de l'appareil, utilisateur, client, dernière connexion de l'agent.</dd>
-          <dt>Système</dt><dd>Version de Windows, architecture, date d'installation, version du noyau.</dd>
-          <dt>Matériel</dt><dd>Fabricant, modèle, processeur, mémoire, espace disque, résolution d'écran.</dd>
-          <dt>Réseau</dt><dd>Adresse IP locale, adresse MAC, nom de domaine.</dd>
-          <dt>Sécurité</dt><dd>État de l'antivirus, date de la dernière sauvegarde, état des mises à jour.</dd>
-          <dt>Garantie</dt><dd>Date de fin de garantie, retrouvée automatiquement à partir du numéro de série.</dd>
-        </dl>
-      </div>
-    </section>
+        <div class="block ink s5">
+          <h3>Compétences mobilisées</h3>
+          <ul class="lines">
+            <li>Infogérance et gestion de parc</li>
+            <li>Supervision et inventaire</li>
+            <li>Support à distance sous Windows</li>
+          </ul>
+        </div>
 
-    <section class="wrap part">
-      <h2>Ce que j'en retiens</h2>
-      <div class="body">
-        <p>
-          Ce projet m'a montré concrètement comment un prestataire gère le parc informatique de ses clients
-          avec des outils professionnels de supervision à distance.
-        </p>
-        <p style="color: var(--ink-soft);">
-          Compétences mobilisées : infogérance, gestion de parc, supervision, inventaire, support à distance, Windows.
-        </p>
+        <a class="block next" href="projet-albatros.html">
+          <span class="soft">Projet suivant</span>
+          <strong>Un mini-SI pour la PME Albatros</strong>
+        </a>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer>
+    <p class="big" aria-hidden="true">Mathis Lemarié</p>
     <div class="wrap">
-      <a href="index.html#projets">Retour aux projets</a>
-      <span>Mathis Lemarié</span>
+      <span>© <span id="year">2026</span> Mathis Lemarié</span>
+      <a href="#contenu">Revenir en haut</a>
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-label="Image agrandie">
-    <img id="lightbox-img" src="" alt="" />
-  </div>
+  <dialog class="lightbox" aria-label="Image agrandie">
+    <button type="button" class="close">Fermer</button>
+    <img src="" alt="" />
+  </dialog>
 
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/js/fond.js"></script>
-  <script>
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    document.querySelectorAll("figure button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const img = btn.querySelector("img");
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add("open");
-      });
-    });
-    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.classList.remove("open"); });
-  </script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/projet.js"></script>
 </body>
 </html>

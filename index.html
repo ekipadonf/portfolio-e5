@@ -3,279 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mathis Lemarié, portfolio BTS SIO SISR</title>
-  <meta name="description" content="Portfolio de Mathis Lemarié, étudiant en BTS SIO option SISR en alternance chez SIPCO à Vitré." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <title>Mathis Lemarié, alternant technicien systèmes et réseaux</title>
+  <meta name="description" content="Portfolio de Mathis Lemarié, en BTS SIO option SISR en alternance chez SIPCO : supervision de parc, VPN, Active Directory et veille sur le Zero Trust." />
+  <link rel="canonical" href="https://ekipadonf.github.io/portfolio-e5/" />
+  <meta name="theme-color" content="#eef1ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1715" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
-    :root {
-      --paper: #eef1ec;
-      --ink: #16302a;
-      --ink-soft: #4f5f59;
-      --line: rgba(22, 48, 42, 0.16);
-      --glass: rgba(255, 255, 255, 0.5);
-      --link: #3b4cca;
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://ekipadonf.github.io/portfolio-e5/" />
+  <meta property="og:title" content="Mathis Lemarié, alternant technicien systèmes et réseaux" />
+  <meta property="og:description" content="BTS SIO option SISR en alternance chez SIPCO. Projets, compétences réseaux et veille sur le Zero Trust." />
+  <meta property="og:image" content="https://ekipadonf.github.io/portfolio-e5/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-      --gutter: clamp(1.25rem, 4vw, 3rem);
-      --max: 1240px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    html.lenis, html.lenis body { height: auto; }
-    .lenis.lenis-smooth { scroll-behavior: auto !important; }
-
-    body {
-      font-family: "Schibsted Grotesk", system-ui, sans-serif;
-      background: linear-gradient(160deg, #b9e6c9 0%, #a8b6f7 55%, #f9c6ad 100%) fixed;
-      color: var(--ink);
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    .fond { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
-
-    a { color: inherit; text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
-    a:hover { color: var(--link); }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
-    img { max-width: 100%; display: block; }
-
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-
-    /* Texte encore à rédiger : bien visible pour ne rien oublier */
-    .todo { background: #fff2a8; color: var(--ink); padding: 0 0.2em; border-radius: 2px; }
-
-    /* ---- Navigation : se cache quand on descend, revient quand on remonte ---- */
-    .top {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
-      transition: transform 0.5s var(--ease);
-    }
-    .top.hidden { transform: translateY(-110%); }
-    .top .wrap {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-      gap: 0.5rem 2rem; padding-top: 1.1rem; padding-bottom: 1.1rem; font-size: 0.95rem;
-    }
-    .top.solid { background: rgba(238, 241, 236, 0.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-    .top .name { font-weight: 600; text-decoration: none; }
-    .top ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-    .top ul a { text-decoration: none; color: var(--ink-soft); }
-    .top ul a:hover { color: var(--ink); }
-
-    /* ---- Accueil ---- */
-    .hero {
-      min-height: 100svh;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding-bottom: clamp(2.5rem, 8vh, 5rem);
-    }
-    .hero h1 {
-      font-size: clamp(4rem, 16.5vw, 15.5rem);
-      font-weight: 500;
-      line-height: 0.86;
-      letter-spacing: -0.05em;
-      white-space: nowrap;
-    }
-    .hero h1 .l { display: block; will-change: transform; }
-    .hero h1 .l2 { text-align: right; font-style: italic; }
-    .hero h1 .c { display: inline-block; transform: translateY(105%); opacity: 0; animation: up 1.1s var(--ease) forwards; }
-    .hero h1 .mask { display: inline-block; overflow: hidden; padding: 0.3em 0.12em 0.08em; margin: -0.3em -0.12em 0; vertical-align: top; }
-    @keyframes up { to { transform: none; opacity: 1; } }
-
-    .hero .under {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end;
-      margin-top: clamp(2rem, 5vh, 3.5rem);
-      opacity: 0; animation: fade 1s var(--ease) 0.9s forwards;
-    }
-    @keyframes fade { to { opacity: 1; } }
-    .hero .under p { font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.35; max-width: 30ch; }
-    .hero .under p:last-child { justify-self: end; text-align: right; color: var(--ink-soft); font-size: 1rem; }
-
-    /* ---- Bandeau qui défile ---- */
-    .marquee {
-      overflow: hidden; padding: 1.4rem 0;
-      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      background: var(--glass);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    }
-    .marquee .track { display: flex; width: max-content; will-change: transform; }
-    .marquee span {
-      font-size: clamp(1.6rem, 3.6vw, 3rem); font-weight: 500; letter-spacing: -0.02em;
-      padding-right: 0.9em; white-space: nowrap;
-    }
-    .marquee span:nth-child(even) { font-style: italic; color: var(--ink-soft); }
-
-    /* ---- Sections : titre collé à gauche, contenu à droite ---- */
-    .part {
-      display: grid;
-      grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.6fr);
-      gap: 2rem clamp(2rem, 6vw, 6rem);
-      padding: clamp(5rem, 14vh, 9rem) var(--gutter);
-      scroll-margin-top: 0;
-    }
-    .part > h2 {
-      position: sticky; top: 5rem; align-self: start;
-      font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15;
-    }
-    .body > * + * { margin-top: 1.25rem; }
-    .body p, .body li { max-width: 62ch; }
-    .body h3 { margin-top: 3rem; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
-    .soft { color: var(--ink-soft); }
-
-    /* Grand texte qui s'éclaire mot à mot au défilement */
-    .reveal-words { font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.22; letter-spacing: -0.02em; font-weight: 500; max-width: 26ch; }
-    .reveal-words .w { opacity: 0.18; transition: opacity 0.25s linear; }
-
-    /* Titres qui montent quand ils arrivent à l'écran */
-    .rise { display: block; overflow: hidden; }
-    .rise > span { display: block; transform: translateY(110%); transition: transform 1.1s var(--ease); }
-    .rise.in > span { transform: none; }
-
-    .pairs { display: grid; grid-template-columns: 11rem 1fr; gap: 0.9rem 1.5rem; }
-    .pairs dt { color: var(--ink-soft); }
-    .pairs dd { margin: 0; }
-
-    /* ---- Entreprise ---- */
-    .company { display: flex; align-items: center; gap: 1.25rem; }
-    .company img { height: 48px; width: auto; border-radius: 4px; }
-    .company p { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
-    .company p small { display: block; font-size: 1rem; font-weight: 400; color: var(--ink-soft); letter-spacing: 0; margin-top: 0.4rem; }
-
-    .missions { list-style: none; border-top: 1px solid var(--line); }
-    .missions li {
-      display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1rem;
-      padding: 1rem 0; border-bottom: 1px solid var(--line);
-      font-size: clamp(1.15rem, 2vw, 1.5rem); letter-spacing: -0.01em; max-width: none;
-      transition: padding 0.5s var(--ease), color 0.3s;
-    }
-    .missions li:hover { padding-left: 1rem; color: var(--link); }
-    .missions li small { font-size: 0.95rem; color: var(--ink-soft); }
-
-    /* ---- Projets : défilement horizontal ---- */
-    .hscroll { position: relative; }
-    .hscroll .sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
-    .hscroll .head {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-      max-width: var(--max); width: 100%; margin: 0 auto 2rem; padding: 0 var(--gutter);
-    }
-    .hscroll .head h2 { font-size: clamp(3rem, 9vw, 7.5rem); font-weight: 500; letter-spacing: -0.045em; line-height: 0.9; }
-    .hscroll .count { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-    .hscroll .track {
-      display: flex; gap: clamp(1rem, 2.5vw, 2rem);
-      padding: 0 var(--gutter) 0 max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
-      width: max-content; will-change: transform;
-    }
-    .panel {
-      width: min(78vw, 820px); min-height: min(58svh, 520px);
-      background: var(--glass);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 28px;
-      padding: clamp(1.5rem, 3vw, 2.5rem);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
-      text-decoration: none; color: inherit;
-      transition: background 0.4s;
-    }
-    a.panel:hover { background: rgba(255, 255, 255, 0.72); color: inherit; }
-    .panel .txt { display: flex; flex-direction: column; gap: 0.9rem; }
-    .panel .meta { color: var(--ink-soft); font-size: 0.95rem; }
-    .panel h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
-    .panel p { font-size: 1rem; }
-    .panel .go { margin-top: auto; font-weight: 500; text-decoration: underline; text-decoration-color: var(--link); text-underline-offset: 0.2em; }
-    .panel .pic { border-radius: 16px; overflow: hidden; align-self: stretch; background: rgba(22, 48, 42, 0.06); }
-    .panel .pic img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform 1.2s var(--ease); }
-    a.panel:hover .pic img { transform: scale(1.04); }
-    .panel .pic.empty { display: grid; place-items: center; color: var(--ink-soft); font-size: 0.95rem; text-align: center; padding: 1rem; }
-
-    /* ---- Tableau de synthèse ---- */
-    .table-scroll { overflow-x: auto; background: var(--glass); border-radius: 18px; padding: 0.5rem 1.25rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 34rem; }
-    th, td { text-align: left; vertical-align: top; padding: 0.8rem 1rem 0.8rem 0; }
-    th { font-weight: 600; border-bottom: 1.5px solid var(--ink); }
-    td { border-bottom: 1px solid var(--line); }
-    tr:last-child td { border-bottom: 0; }
-
-    /* ---- Veille : les 5 étapes se remplissent au défilement ---- */
-    .steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; position: relative; padding-top: 1.5rem; }
-    .steps::before, .steps::after { content: ""; position: absolute; top: 0; left: 0; height: 2px; background: var(--line); width: 100%; }
-    .steps::after { background: var(--ink); width: calc(var(--p, 0) * 100%); }
-    .steps li { max-width: none; color: var(--ink-soft); transition: color 0.4s; }
-    .steps li b { display: block; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.4rem; font-variant-numeric: tabular-nums; }
-    .steps li.on { color: var(--ink); }
-
-    .syntheses { list-style: none; border-top: 1px solid var(--line); }
-    .syntheses > li { border-bottom: 1px solid var(--line); max-width: none; }
-    .syntheses summary { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: baseline; padding: 1.2rem 0; cursor: pointer; list-style: none; transition: padding 0.5s var(--ease); }
-    .syntheses summary::-webkit-details-marker { display: none; }
-    .syntheses summary:hover { padding-left: 1rem; }
-    .syntheses .t { font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 500; letter-spacing: -0.01em; }
-    .syntheses .d { color: var(--ink-soft); font-size: 0.95rem; }
-    .syntheses .detail { padding: 0 0 1.5rem; }
-
-    /* ---- Contact ---- */
-    .contact { padding: clamp(6rem, 18vh, 11rem) var(--gutter) clamp(3rem, 8vh, 5rem); }
-    .contact .ask { color: var(--ink-soft); font-size: 1.15rem; }
-    .contact .mail {
-      display: inline-block; margin-top: 0.75rem;
-      font-size: clamp(2rem, 6.5vw, 5.5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02;
-      text-decoration: none; word-break: break-word;
-      background: linear-gradient(var(--link), var(--link)) left bottom / 0 3px no-repeat;
-      transition: background-size 0.7s var(--ease), color 0.3s;
-    }
-    .contact .mail:hover { background-size: 100% 3px; }
-    .contact .row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 2rem; align-items: end; margin-top: clamp(3rem, 8vh, 5rem); }
-    .contact .row dl { display: grid; gap: 0.2rem; }
-    .contact .row dt { color: var(--ink-soft); font-size: 0.95rem; }
-    .contact .row dd { margin: 0 0 0.8rem; }
-
-    .magnet {
-      display: inline-grid; place-items: center; text-align: center;
-      width: 9.5rem; height: 9.5rem; border-radius: 50%;
-      background: var(--ink); color: var(--paper);
-      text-decoration: none; font-weight: 500; line-height: 1.25; padding: 1rem;
-      transition: transform 0.6s var(--ease), background 0.3s;
-    }
-    .magnet:hover { background: var(--link); color: #fff; }
-
-    footer { overflow: hidden; padding-bottom: 1.5rem; }
-    footer .big {
-      font-size: clamp(3rem, 15vw, 14rem); font-weight: 500; letter-spacing: -0.055em; line-height: 0.8;
-      white-space: nowrap; text-align: center; color: rgba(22, 48, 42, 0.1);
-      user-select: none;
-    }
-    footer .wrap { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink-soft); font-size: 0.95rem; margin-top: 1.5rem; }
-    footer a { text-decoration: none; }
-
-    /* ---- Mobile et animations réduites : on empile tout, sans effets ---- */
-    @media (max-width: 860px) {
-      .part { grid-template-columns: 1fr; gap: 1.25rem; }
-      .part > h2 { position: static; }
-      .pairs { grid-template-columns: 1fr; gap: 0.1rem; }
-      .pairs dd { margin-bottom: 0.9rem; }
-      .hero .under { grid-template-columns: 1fr; }
-      .hero .under p:last-child { justify-self: start; text-align: left; }
-      .steps { grid-template-columns: 1fr; padding-top: 0; padding-left: 1.5rem; }
-      .steps::before, .steps::after { width: 2px; height: 100%; }
-      .steps::after { height: calc(var(--p, 0) * 100%); }
-      .contact .row { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 860px), (prefers-reduced-motion: reduce) {
-      .hscroll { height: auto !important; }
-      .hscroll .sticky { position: static; height: auto; padding: 5rem 0 2rem; }
-      .hscroll .track { flex-direction: column; width: auto; padding: 0 var(--gutter); transform: none !important; }
-      .panel { width: 100%; grid-template-columns: 1fr; min-height: 0; }
-      .panel .pic { aspect-ratio: 16 / 10; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero h1 .c, .hero .under { animation: none; transform: none; opacity: 1; }
-      .rise > span { transform: none; transition: none; }
-      .reveal-words .w { opacity: 1; }
-      .marquee .track { transform: none !important; }
-    }
-  </style>
+  <script>(function () { var d = document.documentElement, t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; d.dataset.theme = t; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim"); })();</script>
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top">
     <div class="wrap">
@@ -285,19 +35,24 @@
           <li><a href="#presentation">Présentation</a></li>
           <li><a href="#entreprise">Entreprise</a></li>
           <li><a href="#projets">Projets</a></li>
+          <li><a href="#synthese">Synthèse</a></li>
           <li><a href="#veille">Veille</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Mode sombre" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </header>
 
-  <main>
+  <main id="contenu">
     <!-- ============== ACCUEIL ============== -->
     <section id="accueil" class="wrap hero">
       <h1 aria-label="Mathis Lemarié">
-        <span class="l l1" aria-hidden="true" data-split>Mathis</span>
-        <span class="l l2" aria-hidden="true" data-split>Lemarié</span>
+        <span class="l l1" aria-hidden="true">Mathis</span>
+        <span class="l l2" aria-hidden="true">Lemarié</span>
       </h1>
       <div class="under">
         <p>Étudiant en BTS SIO option SISR, en alternance chez <a href="#entreprise">SIPCO</a> à Vitré.</p>
@@ -315,174 +70,360 @@
 
     <!-- ============== PRÉSENTATION ============== -->
     <section id="presentation" class="wrap part">
-      <h2 class="rise"><span>Présentation</span></h2>
-      <div class="body">
-        <p class="reveal-words">Je m'intéresse surtout à ce qui fait tourner une entreprise au quotidien : ses postes, ses serveurs et son réseau.</p>
-        <p>
-          L'informatique me passionne depuis longtemps, mais c'est en 2024 que j'ai choisi de me spécialiser dans les systèmes et réseaux,
-          après avoir monté mes premiers réseaux virtuels sous VirtualBox et VMware. Je suis aujourd'hui en première année de BTS SIO,
-          en alternance.
-        </p>
+      <h2 class="big-title">Présentation</h2>
+      <div class="blocks">
+        <div class="block s8">
+          <p class="reveal-words">Je m'intéresse surtout à ce qui fait tourner une entreprise au quotidien : ses postes, ses serveurs et son réseau.</p>
+          <p>
+            L'informatique me passionne depuis longtemps, mais c'est en 2024 que j'ai choisi de me spécialiser dans les systèmes et réseaux,
+            après avoir monté mes premiers réseaux virtuels sous VMware. Je suis aujourd'hui en première année de BTS SIO, en alternance.
+          </p>
+        </div>
 
-        <h3>Ce que je sais faire</h3>
-        <dl class="pairs">
-          <dt>Systèmes</dt><dd>Windows, Windows Server, Linux Debian et Ubuntu</dd>
-          <dt>Services</dt><dd>Active Directory, DHCP, DNS, stratégies de groupe (GPO)</dd>
-          <dt>Réseaux</dt><dd>TCP/IP, VLAN, routage, matériel Cisco</dd>
-          <dt>Sécurité</dt><dd>Pare-feu, VPN, RGPD</dd>
-          <dt>Outils</dt><dd>GLPI, Wireshark, PowerShell, Bash</dd>
-          <dt>IA</dt><dd>IA générative, rédaction de prompts</dd>
-        </dl>
+        <div class="block ink s4">
+          <h3>En bref</h3>
+          <dl class="pairs stack">
+            <dt>Formation</dt><dd>BTS SIO option SISR, 2025 à 2027</dd>
+            <dt>École</dt><dd>AFTEC, Rennes</dd>
+            <dt>Alternance</dt><dd>SIPCO, depuis novembre 2025</dd>
+            <dt>Ville</dt><dd>Lécousse, près de Fougères</dd>
+          </dl>
+        </div>
+
+        <div class="block big-skill s4">
+          <h3>Réseaux</h3>
+          <ul class="lines">
+            <li>Modèle OSI et TCP/IP</li>
+            <li>Adressage IPv4, sous-réseaux</li>
+            <li>VLAN et routage</li>
+            <li>Matériel Cisco</li>
+          </ul>
+        </div>
+        <div class="block s4">
+          <h3>Services</h3>
+          <ul class="lines">
+            <li>Active Directory</li>
+            <li>DHCP et DNS</li>
+            <li>Stratégies de groupe (GPO)</li>
+            <li>Microsoft 365</li>
+          </ul>
+        </div>
+        <div class="block s4">
+          <h3>Sécurité</h3>
+          <ul class="lines">
+            <li>Pare-feu</li>
+            <li>VPN WireGuard</li>
+            <li>Notions de Zero Trust</li>
+            <li>RGPD</li>
+          </ul>
+        </div>
+        <div class="block s6">
+          <h3>Systèmes</h3>
+          <ul class="lines">
+            <li>Windows 10 et 11, Windows Server</li>
+            <li>Linux Debian et Ubuntu</li>
+          </ul>
+        </div>
+        <div class="block s6">
+          <h3>Outils</h3>
+          <ul class="lines">
+            <li>Datto RMM, GLPI, Wireshark, VMware</li>
+            <li>PowerShell, Bash, IA générative</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- ============== ENTREPRISE ============== -->
     <section id="entreprise" class="wrap part">
-      <h2 class="rise"><span>Entreprise</span></h2>
-      <div class="body">
-        <div class="company">
-          <img src="assets/img/sipco-logo.png" alt="Logo SIPCO" onerror="this.remove()" />
-          <p>SIPCO<small>Agence de Vitré</small></p>
+      <h2 class="big-title">Entreprise</h2>
+      <div class="blocks">
+        <div class="block s7">
+          <div class="company">
+            <img src="assets/img/sipco-logo.png" alt="Logo SIPCO" height="48" />
+            <p>SIPCO<small>Agence de Vitré</small></p>
+          </div>
+          <p>
+            SIPCO accompagne particuliers et professionnels : assistance, infrastructure, cybersécurité,
+            développement, vente et réparation de matériel.
+          </p>
         </div>
-        <p>
-          SIPCO accompagne particuliers et professionnels : assistance, infrastructure, cybersécurité,
-          développement, vente et réparation de matériel.
-        </p>
-        <dl class="pairs">
-          <dt>Secteur</dt><dd>Informatique</dd>
-          <dt>Effectif</dt><dd>11 personnes</dd>
-          <dt>Agences</dt><dd>Vitré et Dol-de-Bretagne</dd>
-          <dt>Site web</dt><dd><a href="https://sipco.fr/vitre" target="_blank" rel="noopener">sipco.fr/vitre</a></dd>
-        </dl>
 
-        <h3>Mes missions</h3>
-        <ul class="missions">
-          <li>Support informatique <small>Clients pros et particuliers</small></li>
-          <li>Dépannage de matériel <small>PC portables, tours, imprimantes</small></li>
-          <li>Messagerie Outlook <small>Microsoft 365</small></li>
-          <li>Connexions VPN <small>WireGuard</small></li>
-        </ul>
+        <div class="block s5">
+          <h3>Fiche</h3>
+          <dl class="pairs stack">
+            <dt>Secteur</dt><dd>Informatique</dd>
+            <dt>Effectif</dt><dd>11 personnes</dd>
+            <dt>Agences</dt><dd>Vitré et Dol-de-Bretagne</dd>
+            <dt>Site web</dt><dd><a href="https://sipco.fr/vitre" target="_blank" rel="noopener">sipco.fr/vitre</a></dd>
+          </dl>
+        </div>
 
-        <h3>Environnement technique</h3>
-        <p><span class="todo">Windows / Linux, Active Directory, hyperviseur, pare-feu, ticketing, sauvegarde, supervision : à préciser</span></p>
+        <div class="block s8">
+          <h3>Mes missions</h3>
+          <ul class="missions">
+            <li>Supervision du parc à distance <small>Datto RMM</small></li>
+            <li>Support informatique <small>Clients pros et particuliers</small></li>
+            <li>Dépannage de matériel <small>PC portables, tours, imprimantes</small></li>
+            <li>Messagerie Outlook <small>Microsoft 365</small></li>
+            <li>Connexions VPN <small>WireGuard</small></li>
+          </ul>
+        </div>
+
+        <div class="block ink s4">
+          <h3>Environnement technique</h3>
+          <p><span class="todo">Windows / Linux, Active Directory, hyperviseur, pare-feu, ticketing, sauvegarde, supervision : à préciser</span></p>
+        </div>
       </div>
     </section>
 
     <!-- ============== PROJETS (défilement horizontal) ============== -->
     <section id="projets" class="hscroll">
-      <div class="sticky">
+      <div class="inner">
         <div class="head">
-          <h2>Projets</h2>
-          <span class="count" aria-hidden="true"><span class="now">1</span> / 3</span>
+          <h2 class="big-title">Projets</h2>
+          <span class="count" aria-hidden="true"><span class="now">1</span> / 4</span>
         </div>
         <div class="track">
           <a class="panel" href="projet-datto.html">
             <div class="txt">
               <span class="meta">SIPCO, 2025</span>
-              <h3>Infogérance avec Datto RMM</h3>
+              <h3 class="vt-datto">Infogérance avec Datto RMM</h3>
               <p>Supervision à distance du parc de clients professionnels, avec l'exemple d'AJUP et ses 83 appareils.</p>
               <span class="go">Voir le projet</span>
             </div>
-            <div class="pic"><img src="assets/img/Datto_RMM_Parc_AJUP_anonymise.png" alt="" loading="lazy" /></div>
+            <div class="pic"><img src="assets/img/Datto_RMM_Parc_AJUP_anonymise.jpg" alt="" width="1800" height="930" loading="lazy" decoding="async" /></div>
           </a>
-          <article class="panel">
+          <a class="panel" href="projet-albatros.html">
             <div class="txt">
-              <span class="meta"><span class="todo">Contexte, date</span></span>
-              <h3><span class="todo">Titre du projet 2</span></h3>
-              <p><strong>Contexte.</strong> <span class="todo">À compléter</span></p>
-              <p><strong>Objectifs.</strong> <span class="todo">À compléter</span></p>
-              <p><strong>Solution et résultats.</strong> <span class="todo">À compléter</span></p>
+              <span class="meta">BTS SIO, octobre 2026</span>
+              <h3 class="vt-albatros">Un mini-SI pour la PME Albatros</h3>
+              <p>Active Directory et GPO, helpdesk GLPI, supervision Zabbix, journaux et sauvegardes, avec un plan de reprise testé en 2 min 18 s.</p>
+              <span class="go">Voir le projet</span>
             </div>
-            <div class="pic empty">Capture d'écran à ajouter</div>
-          </article>
-          <article class="panel">
+            <div class="pic mini-archi" aria-hidden="true">
+              <span>SRV-DC01<small>Active Directory</small></span>
+              <span class="main">SRV-LNX01<small>11 services Docker</small></span>
+              <span>WKS-01<small>Poste du domaine</small></span>
+            </div>
+          </a>
+          <a class="panel" href="projet-zerostart.html">
             <div class="txt">
-              <span class="meta"><span class="todo">Contexte, date</span></span>
-              <h3><span class="todo">Titre du projet 3</span></h3>
-              <p><strong>Contexte.</strong> <span class="todo">À compléter</span></p>
-              <p><strong>Objectifs.</strong> <span class="todo">À compléter</span></p>
-              <p><strong>Solution et résultats.</strong> <span class="todo">À compléter</span></p>
+              <span class="meta">Projet personnel, octobre 2026</span>
+              <h3 class="vt-zerostart">ZeroStart, le Zero Trust pour les PME</h3>
+              <p>Remplacer le VPN d'une PME par un accès vérifié application par application : pare-feu OPNsense, identité Authentik, HTTPS avec Traefik, puis NetBird.</p>
+              <span class="go">Voir le projet</span>
             </div>
-            <div class="pic empty">Capture d'écran à ajouter</div>
-          </article>
+            <div class="pic mini-archi" aria-hidden="true">
+              <span>OPSENSE<small>Pare-feu</small></span>
+              <span class="main">SRV-ZT<small>Traefik, Authentik, NetBird</small></span>
+              <span>CLIENT-PC<small>Poste d'un salarié</small></span>
+            </div>
+          </a>
+          <a class="panel" href="projet-pxe.html">
+            <div class="txt">
+              <span class="meta">SIPCO, novembre 2026</span>
+              <h3 class="vt-pxe">Dépanner les PC par le réseau</h3>
+              <p>Remplacer les clés USB de l'atelier par un démarrage PXE avec iVentoy, validé en BIOS, UEFI et Secure Boot sans toucher au DHCP de l'entreprise.</p>
+              <span class="go">Voir le projet</span>
+            </div>
+            <div class="pic mini-archi" aria-hidden="true">
+              <span>SRV-PXE01<small>DHCP de l'entreprise</small></span>
+              <span class="main">SRV-IVENTOY<small>Menu de démarrage réseau</small></span>
+              <span>Client<small>PC à dépanner</small></span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="wrap part" aria-labelledby="synthese-titre">
-      <h2 class="rise" id="synthese-titre"><span>Tableau de synthèse</span></h2>
-      <div class="body">
-        <p class="soft">Les activités réalisées en formation ou en entreprise, et les compétences du référentiel BTS SIO SISR qu'elles mobilisent.</p>
+    <!-- ============== TABLEAU DE SYNTHÈSE (épreuve E5) ============== -->
+    <section id="synthese" class="wrap part" aria-labelledby="synthese-titre">
+      <h2 class="big-title" id="synthese-titre">Tableau de synthèse</h2>
+      <div class="blocks">
+       <div class="block">
+        <p class="soft">Mes réalisations en formation et en entreprise, et les compétences du bloc 1 qu'elles mobilisent. Cliquez sur une réalisation pour voir ses preuves.</p>
         <div class="table-scroll">
-          <table>
+          <table class="synth">
             <thead>
-              <tr><th>Date</th><th>Contexte</th><th>Activité</th><th>Compétences</th></tr>
+              <tr>
+                <th scope="col">Réalisation</th>
+                <th scope="col"><abbr title="Gérer le patrimoine informatique">Patrimoine</abbr></th>
+                <th scope="col"><abbr title="Répondre aux incidents et aux demandes d'assistance et d'évolution">Incidents</abbr></th>
+                <th scope="col"><abbr title="Développer la présence en ligne de l'organisation">Présence en ligne</abbr></th>
+                <th scope="col"><abbr title="Travailler en mode projet">Mode projet</abbr></th>
+                <th scope="col"><abbr title="Mettre à disposition des utilisateurs un service informatique">Mise à disposition</abbr></th>
+                <th scope="col"><abbr title="Organiser son développement professionnel">Dév. pro</abbr></th>
+              </tr>
             </thead>
             <tbody>
-              <tr><td>2025</td><td>SIPCO</td><td>Infogérance avec Datto RMM</td><td><span class="todo">Bloc 1 : compétences</span></td></tr>
-              <tr><td><span class="todo">mm/aaaa</span></td><td>BTS SIO</td><td><span class="todo">Projet 2</span></td><td><span class="todo">Bloc 2 : compétences</span></td></tr>
-              <tr><td><span class="todo">mm/aaaa</span></td><td>SIPCO</td><td><span class="todo">Projet 3</span></td><td><span class="todo">Bloc 3 : compétences</span></td></tr>
+                <tr class="sec"><th colspan="7" scope="rowgroup">Réalisations en cours de formation</th></tr>
+                <tr><th scope="row"><a href="realisations.html#F01"><span class="code">F01</span>Mise en place d'un Windows Server (AD, DHCP, DNS, GPO)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F02"><span class="code">F02</span>Mise en place d'un GLPI sous Ubuntu</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F03"><span class="code">F03</span>Configuration d'un routeur pfSense</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F04"><span class="code">F04</span>Cr&#233;ation et mise en ligne du portfolio (GitHub Pages)</a></th><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F05"><span class="code">F05</span>Veille technologique : Zero Trust et fin du VPN comme seule porte d'entr&#233;e</a></th><td></td><td></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F06"><span class="code">F06</span>Refonte du portfolio (nouveau design, pages projets d&#233;taill&#233;es)</a></th><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F07"><span class="code">F07</span>Domaine Active Directory (OU, comptes utilisateurs, groupe GG-IT)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F08"><span class="code">F08</span>GPO de proxy et jonction du poste WKS-01 au domaine</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F09"><span class="code">F09</span>Serveur Debian, Docker et proxy Squid</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F10"><span class="code">F10</span>Installation de GLPI et authentification AD (LDAP, habilitations)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F11"><span class="code">F11</span>Param&#233;trage du helpdesk GLPI (cat&#233;gories, SLA, gabarit de ticket)</a></th><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F12"><span class="code">F12</span>Supervision Zabbix (agents, sc&#233;narios web)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F13"><span class="code">F13</span>Centralisation des journaux (Grafana, Loki, Promtail)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F14"><span class="code">F14</span>Sauvegardes automatis&#233;es restic vers MinIO et test de restauration</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F15"><span class="code">F15</span>Traitement de 3 incidents simul&#233;s (tickets GLPI, base de connaissances)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F16"><span class="code">F16</span>Plan de reprise d'activit&#233; test&#233; (restauration de GLPI en 2 min 18 s)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F17"><span class="code">F17</span>Albatros : dossier projet et documentation</a></th><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F18"><span class="code">F18</span>ZeroStart : cahier des charges et maquette de l'interface</a></th><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F19"><span class="code">F19</span>Laboratoire VMware et pare-feu OPNsense (LAN, WAN, DHCP, DNS)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F20"><span class="code">F20</span>Serveur Debian, Docker et fournisseur d'identit&#233; Authentik (groupes, utilisateurs)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F21"><span class="code">F21</span>Nom de domaine DuckDNS, split DNS et redirections de ports</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F22"><span class="code">F22</span>Reverse proxy Traefik et certificat HTTPS Let's Encrypt</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#F23"><span class="code">F23</span>ZeroStart : documentation du lab et r&#233;solution des probl&#232;mes rencontr&#233;s</a></th><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr class="sec"><th colspan="7" scope="rowgroup">En milieu professionnel, 1re année</th></tr>
+                <tr><th scope="row"><a href="realisations.html#P01"><span class="code">P01</span>Configuration de bo&#238;tes mail Outlook via Microsoft 365 Admin</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P02"><span class="code">P02</span>Configuration d'un VPN WireGuard</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P03"><span class="code">P03</span>Cr&#233;ation de r&#232;gles sur un routeur</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P04"><span class="code">P04</span>Datto RMM : recensement du parc client et d&#233;ploiement de l'agent</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P05"><span class="code">P05</span>Datto RMM : supervision et mises &#224; jour Windows &#224; distance (AJUP, 83 appareils)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P06"><span class="code">P06</span>Datto RMM : prise en main &#224; distance et traitement des alertes en tickets</a></th><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P07"><span class="code">P07</span>Installation et configuration de postes de travail</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P08"><span class="code">P08</span>D&#233;pannage sur site : diagnostic et remplacement de composants</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P09"><span class="code">P09</span>Migration vers Windows 11 : v&#233;rification des pr&#233;requis et activation du TPM 2.0</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P10"><span class="code">P10</span>Sauvegarde des donn&#233;es et clonage de disque</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td></td></tr>
+                <tr class="sec"><th colspan="7" scope="rowgroup">En milieu professionnel, 2e année</th></tr>
+                <tr><th scope="row"><a href="realisations.html#P11"><span class="code">P11</span>PXE : analyse du besoin et choix de la solution (remplacer les cl&#233;s Ventoy de l'atelier)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P12"><span class="code">P12</span>Labo simulant le r&#233;seau de l'entreprise : DHCP dnsmasq, routage et pare-feu nftables</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P13"><span class="code">P13</span>D&#233;marrage r&#233;seau PXE en BIOS, UEFI et Secure Boot (dnsmasq, TFTP)</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P14"><span class="code">P14</span>Installation automatis&#233;e de Debian par preseed</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P15"><span class="code">P15</span>Serveur iVentoy en mode proxyDHCP, sans toucher au DHCP existant</a></th><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P16"><span class="code">P16</span>Tests de d&#233;marrage des ISO en BIOS et UEFI Secure Boot</a></th><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td></tr>
+                <tr><th scope="row"><a href="realisations.html#P17"><span class="code">P17</span>PXE : documentation, probl&#232;mes rencontr&#233;s et pr&#233;paration de la mise en production</a></th><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td><td></td><td class="x"><span aria-hidden="true">●</span><span class="sr-only">oui</span></td></tr>
             </tbody>
           </table>
         </div>
+        <p><a href="realisations.html">Voir toutes les réalisations et leurs preuves</a></p>
+       </div>
       </div>
     </section>
 
     <!-- ============== VEILLE ============== -->
     <section id="veille" class="wrap part">
-      <h2 class="rise"><span>Veille</span></h2>
-      <div class="body">
-        <p class="reveal-words">Je suis l'actualité de mon domaine pour connaître les nouvelles failles, les évolutions techniques et les bonnes pratiques.</p>
+      <h2 class="big-title">Veille</h2>
+      <div class="blocks">
+        <div class="block s7">
+          <p class="reveal-words">Ma veille porte sur le Zero Trust, et sur la fin du VPN comme seule porte d'entrée vers le réseau de l'entreprise.</p>
+        </div>
 
-        <h3>Ma méthode</h3>
-        <ol class="steps">
+        <div class="block ink s5">
+          <h3>Pourquoi ce sujet</h3>
+          <p>
+            Chez SIPCO, je configure des connexions VPN WireGuard pour les clients. Suivre ce sujet m'aide à comprendre
+            comment l'accès à distance va évoluer, et ce que les entreprises clientes vont devoir changer.
+          </p>
+        </div>
 
-          <li><b>1</b>Collecter</li>
-          <li><b>2</b>Filtrer</li>
-          <li><b>3</b>Analyser</li>
-          <li><b>4</b>Synthétiser</li>
-          <li><b>5</b>Partager</li>
-        </ol>
+        <div class="block">
+          <h3>Ma méthode</h3>
+          <ol class="steps">
+            <li><b>1</b>Collecter</li>
+            <li><b>2</b>Filtrer</li>
+            <li><b>3</b>Analyser</li>
+            <li><b>4</b>Synthétiser</li>
+            <li><b>5</b>Partager</li>
+          </ol>
+        </div>
 
-        <h3>Mes sujets</h3>
-        <dl class="pairs">
-          <dt><span class="todo">Cybersécurité</span></dt><dd><span class="todo">Pourquoi ce thème, et en quoi il est utile pour mon métier</span></dd>
-          <dt><span class="todo">Réseaux</span></dt><dd><span class="todo">Le sujet étudié et l'angle choisi</span></dd>
+        <div class="block s6">
+          <h3>VPN classique ou Zero Trust</h3>
+          <p>
+          Avec un VPN classique, une fois connecté, l'utilisateur accède à une grande partie du réseau : on fait confiance à tout ce qui est « à l'intérieur ».
+          Si un compte est volé ou si le boîtier VPN a une faille, l'attaquant entre aussi. Le Zero Trust part du principe inverse :
+          chaque accès est vérifié (identité, état de l'appareil, droits) et limité à l'application dont la personne a besoin.
+          </p>
+        </div>
+
+        <div class="block s6">
+        <h3>Les notions que je suis</h3>
+        <dl class="pairs stack">
+          <dt>Zero Trust</dt><dd>Ne jamais faire confiance par défaut, vérifier chaque accès, donner le moins de droits possible.</dd>
+          <dt>ZTNA</dt><dd>Accès réseau Zero Trust : l'utilisateur n'accède qu'à une application précise, pas au réseau entier.</dd>
+          <dt>SASE</dt><dd>Regroupement dans le cloud du réseau et de la sécurité (ZTNA, pare-feu, filtrage web).</dd>
+          <dt>MFA</dt><dd>Authentification à plusieurs facteurs, la base de toute vérification d'identité.</dd>
+          <dt>Microsegmentation</dt><dd>Découper le réseau en petites zones pour qu'une intrusion ne se propage pas.</dd>
         </dl>
+        </div>
 
+        <div class="block">
         <h3>Où je m'informe</h3>
         <dl class="pairs">
+          <dt>Références</dt>
+          <dd><a href="https://cyber.gouv.fr/" target="_blank" rel="noopener">ANSSI</a> (guide « Modèle Zero Trust : les fondamentaux »), <a href="https://csrc.nist.gov/pubs/sp/800/207/final" target="_blank" rel="noopener">NIST SP 800-207</a>, la référence américaine sur l'architecture Zero Trust</dd>
           <dt>Flux RSS</dt>
-          <dd><a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener">CERT-FR</a> pour les alertes de sécurité, <a href="https://www.zataz.com/" target="_blank" rel="noopener">Zataz</a> pour l'actualité cyber, <span class="todo">autre source</span></dd>
+          <dd><a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener">CERT-FR</a> pour les alertes sur les failles de VPN, <a href="https://www.it-connect.fr/" target="_blank" rel="noopener">IT-Connect</a> pour l'actualité et les tutoriels</dd>
           <dt>Sites</dt>
-          <dd><a href="https://www.lemondeinformatique.fr/" target="_blank" rel="noopener">Le Monde Informatique</a>, <a href="https://next.ink/" target="_blank" rel="noopener">Next</a>, <span class="todo">autre site</span></dd>
+          <dd><a href="https://www.lemagit.fr/" target="_blank" rel="noopener">LeMagIT</a>, <a href="https://www.lemondeinformatique.fr/" target="_blank" rel="noopener">Le Monde Informatique</a>, <a href="https://next.ink/" target="_blank" rel="noopener">Next</a></dd>
+          <dt>Éditeurs</dt>
+          <dd>Blogs de Cloudflare, Zscaler et Fortinet, à lire avec recul car ils vendent ces solutions</dd>
           <dt>Agrégateurs</dt>
-          <dd>Google Alerts sur « zero-day » et « ransomware », Feedly, <span class="todo">autre outil</span></dd>
-          <dt>Communautés</dt>
-          <dd>Comptes LinkedIn spécialisés, chaînes YouTube techniques, <span class="todo">à compléter</span></dd>
+          <dd>Feedly pour regrouper les flux, Google Alerts sur « Zero Trust », « ZTNA » et « vulnérabilité VPN »</dd>
         </dl>
+        </div>
 
+        <div class="block">
         <h3>Mes synthèses</h3>
         <ul class="syntheses">
           <li>
             <details>
-              <summary><span class="t"><span class="todo">Titre de la synthèse 1</span></span><span class="d"><span class="todo">Date</span></span></summary>
-              <div class="detail"><p><span class="todo">Résumé, sources, impact et bonnes pratiques.</span></p></div>
+              <summary><span class="t">Le Zero Trust selon l'ANSSI</span><span class="d">Juin 2025</span></summary>
+              <div class="detail">
+                <p>
+                  L'ANSSI a publié en juin 2025 « Modèle Zero Trust : les fondamentaux ». Le principe : ne plus faire confiance à un utilisateur
+                  ou à un appareil simplement parce qu'il est sur le réseau interne, et vérifier chaque demande d'accès.
+                </p>
+                <p>
+                  L'agence rappelle que le Zero Trust ne remplace pas les protections existantes (pare-feu, segmentation, mises à jour) mais s'y ajoute,
+                  et qu'il faut l'adopter progressivement : une solution mal configurée peut affaiblir la sécurité au lieu de la renforcer.
+                </p>
+                <p class="soft">Sources : ANSSI, « Modèle Zero Trust : les fondamentaux » (2025) et avis sur le modèle Zero Trust (2021).</p>
+              </div>
             </details>
           </li>
           <li>
             <details>
-              <summary><span class="t"><span class="todo">Titre de la synthèse 2</span></span><span class="d"><span class="todo">Date</span></span></summary>
-              <div class="detail"><p><span class="todo">Résumé, sources, impact et bonnes pratiques.</span></p></div>
+              <summary><span class="t">Les VPN, cible préférée des attaquants</span><span class="d">Janvier et avril 2025</span></summary>
+              <div class="detail">
+                <p>
+                  En 2025, deux failles critiques des VPN Ivanti Connect Secure ont été exploitées : CVE-2025-0282 en janvier, puis CVE-2025-22457 en avril.
+                  Toutes deux permettaient à un attaquant, sans identifiant, d'exécuter du code sur le boîtier VPN, c'est-à-dire juste à l'entrée du réseau.
+                </p>
+                <p>
+                  Ce qu'il faut retenir : un VPN exposé sur Internet est un point d'entrée très visé. Il faut appliquer les correctifs dès leur sortie,
+                  activer l'authentification à plusieurs facteurs et surveiller les alertes du CERT-FR.
+                </p>
+                <p class="soft">Sources : CERT-FR, IT-Connect.</p>
+              </div>
             </details>
           </li>
           <li>
             <details>
-              <summary><span class="t"><span class="todo">Titre de la synthèse 3</span></span><span class="d"><span class="todo">Date</span></span></summary>
-              <div class="detail"><p><span class="todo">Résumé, sources, impact et bonnes pratiques.</span></p></div>
+              <summary><span class="t">Fortinet abandonne le VPN SSL en mode tunnel</span><span class="d">2025</span></summary>
+              <div class="detail">
+                <p>
+                  Depuis FortiOS 7.6.3, les pare-feu FortiGate ne proposent plus le VPN SSL en mode tunnel. Fortinet demande de passer en VPN IPsec,
+                  qui peut désormais passer par le port TCP 443. L'ancienne configuration n'est pas reprise automatiquement : chaque accès doit être recréé.
+                </p>
+                <p>
+                  Pour un prestataire comme SIPCO, cela veut dire préparer la migration avant toute mise à jour des pare-feu clients,
+                  sous peine de couper l'accès à distance des utilisateurs.
+                </p>
+                <p class="soft">Sources : notes de version FortiOS 7.6.3, communauté Fortinet.</p>
+              </div>
             </details>
           </li>
         </ul>
+        </div>
       </div>
     </section>
 
@@ -490,15 +431,15 @@
     <section id="contact" class="wrap contact">
       <p class="ask">Une question, une opportunité ? Écrivez-moi :</p>
       <a class="mail" href="mailto:mathis.lmr06@gmail.com">mathis.lmr06@gmail.com</a>
-      <div class="row">
+      <div class="row block">
         <dl>
           <dt>Téléphone</dt><dd><a href="tel:+33673739839">06 73 73 98 39</a></dd>
-          <dt>Ville</dt><dd>Fougères</dd>
+          <dt>Ville</dt><dd>Lécousse, près de Fougères</dd>
         </dl>
         <dl>
           <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mathis-lemari%C3%A9-018227332/" target="_blank" rel="noopener">Mathis Lemarié</a></dd>
         </dl>
-        <a class="magnet" href="assets/docs/cv.pdf" download>Télécharger mon CV</a>
+        <a class="magnet" href="assets/docs/CV_Mathis_Lemarie.pdf" download>Télécharger mon CV</a>
       </div>
     </section>
   </main>
@@ -506,157 +447,17 @@
   <footer>
     <p class="big" aria-hidden="true">Mathis Lemarié</p>
     <div class="wrap">
-      <span>© <span id="year">2026</span></span>
+      <span>© <span id="year">2026</span> Mathis Lemarié</span>
       <a href="#accueil">Revenir en haut</a>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/js/fond.js"></script>
-  <script>
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const narrow = () => innerWidth <= 860;
-    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // ---- Nom découpé en lettres pour l'apparition au chargement ----
-    document.querySelectorAll("[data-split]").forEach((line, li) => {
-      const text = line.textContent;
-      line.textContent = "";
-      [...text].forEach((ch, i) => {
-        const mask = document.createElement("span");
-        mask.className = "mask";
-        const c = document.createElement("span");
-        c.className = "c";
-        c.textContent = ch;
-        c.style.animationDelay = `${0.1 + li * 0.15 + i * 0.045}s`;
-        mask.appendChild(c);
-        line.appendChild(mask);
-      });
-    });
-
-    // ---- Texte qui s'éclaire mot à mot ----
-    const wordBlocks = [...document.querySelectorAll(".reveal-words")].map((el) => {
-      const words = el.textContent.trim().split(/\s+/);
-      el.innerHTML = words.map((w) => `<span class="w">${w}</span>`).join(" ");
-      return { el, words: [...el.querySelectorAll(".w")] };
-    });
-
-    // ---- Titres qui montent à l'arrivée ----
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.6 });
-    document.querySelectorAll(".rise").forEach((el) => io.observe(el));
-
-    // ---- Défilement doux ----
-    let lenis = null;
-    if (!still && window.Lenis) {
-      lenis = new Lenis({ lerp: 0.1 });
-      document.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener("click", (e) => {
-          const target = document.querySelector(a.getAttribute("href"));
-          if (!target) return;
-          e.preventDefault();
-          lenis.scrollTo(target, { offset: 0 });
-        });
-      });
-    }
-
-    // ---- Éléments pilotés par le défilement ----
-    const nav = document.querySelector(".top");
-    const l1 = document.querySelector(".l1");
-    const l2 = document.querySelector(".l2");
-    const marquee = document.querySelector(".marquee .track");
-    const hs = document.querySelector(".hscroll");
-    const hsTrack = hs.querySelector(".track");
-    const hsNow = hs.querySelector(".now");
-    const panels = hs.querySelectorAll(".panel");
-    const steps = document.querySelector(".steps");
-    const stepItems = steps.querySelectorAll("li");
-
-
-    // Le bandeau contient deux fois la même liste pour boucler sans coupure
-    marquee.innerHTML += marquee.innerHTML;
-
-    function sizeHorizontal() {
-      if (still || narrow()) { hs.style.height = ""; return; }
-      const extra = hsTrack.scrollWidth - innerWidth;
-      hs.style.height = `${innerHeight + Math.max(0, extra)}px`;
-    }
-    sizeHorizontal();
-    addEventListener("resize", sizeHorizontal);
-    addEventListener("load", sizeHorizontal);
-
-    let lastY = scrollY, mx = 0, velocity = 0, dir = 1;
-
-    function frame(t) {
-      if (lenis) lenis.raf(t);
-      const y = scrollY;
-      const dy = y - lastY;
-      lastY = y;
-
-      // Navigation
-      nav.classList.toggle("solid", y > 40);
-      if (dy > 2 && y > innerHeight * 0.6) nav.classList.add("hidden");
-      if (dy < -2 || y < innerHeight * 0.6) nav.classList.remove("hidden");
-
-      if (!still) {
-        // Les deux lignes du nom s'écartent en descendant
-        const h = clamp(y / innerHeight, 0, 1);
-        l1.style.transform = `translateX(${-h * 12}vw)`;
-        l2.style.transform = `translateX(${h * 12}vw)`;
-
-        // Bandeau : vitesse de base, accéléré et orienté par le défilement
-        if (dy !== 0) dir = dy > 0 ? 1 : -1;
-        velocity += (Math.abs(dy) * 0.6 - velocity) * 0.1;
-        mx -= (0.6 + velocity) * dir;
-        const half = marquee.scrollWidth / 2;
-        if (mx <= -half) mx += half;
-        if (mx > 0) mx -= half;
-        marquee.style.transform = `translateX(${mx}px)`;
-
-        // Mots qui s'éclairent
-        wordBlocks.forEach(({ el, words }) => {
-          const r = el.getBoundingClientRect();
-          const p = clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.5), 0, 1);
-          const lit = p * words.length;
-          words.forEach((w, i) => { w.style.opacity = clamp(lit - i, 0.18, 1); });
-        });
-      }
-
-      // Projets en défilement horizontal
-      if (!still && !narrow()) {
-        const r = hs.getBoundingClientRect();
-        const span = hs.offsetHeight - innerHeight;
-        const p = span > 0 ? clamp(-r.top / span, 0, 1) : 0;
-        const extra = Math.max(0, hsTrack.scrollWidth - innerWidth);
-        hsTrack.style.transform = `translateX(${-p * extra}px)`;
-        let best = 0, bestD = Infinity;
-        panels.forEach((el, i) => { const b = el.getBoundingClientRect(); const d = Math.abs(b.left + b.width / 2 - innerWidth / 2); if (d < bestD) { bestD = d; best = i; } });
-        hsNow.textContent = best + 1;
-      }
-
-      // Étapes de veille
-      const sr = steps.getBoundingClientRect();
-      const sp = clamp((innerHeight * 0.8 - sr.top) / (innerHeight * 0.45), 0, 1);
-      steps.style.setProperty("--p", sp);
-      stepItems.forEach((li, i) => li.classList.toggle("on", sp >= (i + 0.5) / stepItems.length || sp === 1));
-
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-
-    // ---- Bouton CV attiré par la souris ----
-    const magnet = document.querySelector(".magnet");
-    if (!still && matchMedia("(hover: hover)").matches) {
-      magnet.addEventListener("mousemove", (e) => {
-        const r = magnet.getBoundingClientRect();
-        const x = e.clientX - (r.left + r.width / 2);
-        const y = e.clientY - (r.top + r.height / 2);
-        magnet.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-      });
-      magnet.addEventListener("mouseleave", () => { magnet.style.transform = ""; });
-    }
-  </script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/accueil.js"></script>
 </body>
 </html>

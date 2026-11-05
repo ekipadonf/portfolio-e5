@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réalisations et preuves, épreuve E5, Mathis Lemarié</title>
+  <meta name="description" content="Les 27 réalisations du tableau de synthèse de l'épreuve E5 du BTS SIO SISR, avec pour chacune une courte explication et ses preuves." />
+  <link rel="canonical" href="https://ekipadonf.github.io/portfolio-e5/realisations.html" />
+  <meta name="theme-color" content="#eef1ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1715" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://ekipadonf.github.io/portfolio-e5/realisations.html" />
+  <meta property="og:title" content="Réalisations et preuves, épreuve E5, Mathis Lemarié" />
+  <meta property="og:description" content="Chaque ligne du tableau de synthèse E5, expliquée et prouvée." />
+  <meta property="og:image" content="https://ekipadonf.github.io/portfolio-e5/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>(function () { var d = document.documentElement, t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; d.dataset.theme = t; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim"); })();</script>
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="index.html#synthese">Retour au tableau de synthèse</a>
+      <a class="name" href="index.html">Mathis Lemarié</a>
+      <button class="theme-toggle" type="button" aria-label="Mode sombre" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="wrap project-hero">
+      <p class="context">Épreuve E5, BTS SIO option SISR</p>
+      <h1>Réalisations et preuves</h1>
+      <p class="lead">Chaque ligne du tableau de synthèse, expliquée en quelques mots et accompagnée de ses preuves : captures d'écran, résultats de commandes, documents.</p>
+    </section>
+
+    <div class="wrap">
+      <!-- ============== FORMATION ============== -->
+      <h2 class="rea-section">Réalisations en cours de formation</h2>
+      <div class="blocks">
+
+        <article class="block rea" id="F01">
+          <header class="rea-head"><span class="rea-code">F01</span><div><h3>Mise en place d'un Windows Server (AD, DHCP, DNS, GPO)</h3><p class="soft">Formation, 1re année · Laboratoire virtuel</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mode projet</li><li>Mise à disposition</li><li>Développement pro</li></ul>
+          <p>Installation d'un Windows Server en machine virtuelle et mise en place des services de base d'un réseau d'entreprise : domaine Active Directory, attribution automatique des adresses (DHCP), résolution de noms (DNS) et stratégies de groupe (GPO).</p>
+          <div class="proofs">
+            <figure class="figure"><button type="button" aria-label="Agrandir : Promotion du serveur en contrôleur de domaine."><img src="assets/img/winserver/ad_deployment.png" alt="Assistant de configuration du déploiement AD DS" width="758" height="554" loading="lazy" decoding="async" /></button><figcaption>Promotion du serveur en contrôleur de domaine.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : Les options du nouveau domaine."><img src="assets/img/winserver/ad_domain.png" alt="Options du contrôleur de domaine" width="757" height="558" loading="lazy" decoding="async" /></button><figcaption>Les options du nouveau domaine.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : La console DHCP."><img src="assets/img/winserver/dhcp_console.jpg" alt="Console de gestion DHCP" width="586" height="403" loading="lazy" decoding="async" /></button><figcaption>La console DHCP.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : Création de l'étendue d'adresses."><img src="assets/img/winserver/dhcp_scope.jpg" alt="Création d'une étendue DHCP" width="428" height="494" loading="lazy" decoding="async" /></button><figcaption>Création de l'étendue d'adresses.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : Le gestionnaire DNS."><img src="assets/img/winserver/dns_manager.png" alt="Gestionnaire DNS de Windows Server" width="600" height="400" loading="lazy" decoding="async" /></button><figcaption>Le gestionnaire DNS.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : Création de la zone de recherche directe."><img src="assets/img/winserver/dns_zone.png" alt="Création d'une zone de recherche directe" width="600" height="398" loading="lazy" decoding="async" /></button><figcaption>Création de la zone de recherche directe.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : La console de gestion des GPO."><img src="assets/img/winserver/gpo_console.webp" alt="Console de gestion des stratégies de groupe" loading="lazy" decoding="async" /></button><figcaption>La console de gestion des GPO.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : Une GPO liée à une unité d'organisation."><img src="assets/img/winserver/gpo_link.webp" alt="Liaison d'une GPO à une unité d'organisation" loading="lazy" decoding="async" /></button><figcaption>Une GPO liée à une unité d'organisation.</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="block rea" id="F02">
+          <header class="rea-head"><span class="rea-code">F02</span><div><h3>Mise en place d'un GLPI sous Ubuntu</h3><p class="soft">Formation, 1re année · Laboratoire virtuel</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Incidents</li><li>Mode projet</li><li>Mise à disposition</li><li>Développement pro</li></ul>
+          <p>Installation de l'outil de gestion de parc et de helpdesk GLPI sur un serveur Ubuntu (serveur web, base de données, assistant d'installation), puis premiers paramétrages pour suivre le matériel et les demandes des utilisateurs.</p>
+          <div class="flow-wrap"><h4>Déroulé</h4><ol class="flow"><li>Préparation d'Ubuntu : mises à jour, adresse IP fixe</li><li>Installation d'Apache, PHP et MariaDB</li><li>Création de la base de données et de son utilisateur</li><li>Assistant d'installation web de GLPI</li><li>Sécurisation : mots de passe par défaut changés, dossier d'installation supprimé</li><li>Premiers paramétrages : entités, catégories, comptes</li></ol></div>
+        </article>
+
+        <article class="block rea" id="F03">
+          <header class="rea-head"><span class="rea-code">F03</span><div><h3>Configuration d'un routeur pfSense</h3><p class="soft">Formation, 1re année · Laboratoire virtuel</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mode projet</li><li>Mise à disposition</li><li>Développement pro</li></ul>
+          <p>Déploiement du pare-feu et routeur pfSense : interfaces réseau, adressage, règles de filtrage entre le réseau interne et l'extérieur.</p>
+          <div class="flow-wrap"><h4>Déroulé</h4><ol class="flow"><li>Machine virtuelle avec deux cartes réseau : WAN et LAN</li><li>Installation de pfSense et affectation des interfaces</li><li>Adressage du LAN et service DHCP</li><li>Règles de pare-feu entre le LAN et l'extérieur</li><li>Tests depuis un poste client</li></ol></div>
+        </article>
+
+        <article class="block rea" id="F04">
+          <header class="rea-head"><span class="rea-code">F04</span><div><h3>Création et mise en ligne du portfolio (GitHub Pages)</h3><p class="soft">Formation, 1re année · Mai 2026</p></div></header>
+          <ul class="chips"><li>Présence en ligne</li><li>Développement pro</li></ul>
+          <p>Création de ce portfolio en HTML et CSS, versionné avec Git et publié gratuitement avec GitHub Pages. Il présente mon parcours, mon entreprise, mes projets et ma veille.</p>
+          <ul class="proof-links">
+            <li><a href="https://ekipadonf.github.io/portfolio-e5/" target="_blank" rel="noopener">Le portfolio en ligne</a></li>
+            <li><a href="https://github.com/ekipadonf/portfolio-e5/commits/" target="_blank" rel="noopener">L'historique des modifications sur GitHub</a></li>
+          </ul>
+        </article>
+
+        <article class="block rea" id="F05">
+          <header class="rea-head"><span class="rea-code">F05</span><div><h3>Veille technologique : Zero Trust et fin du VPN comme seule porte d'entrée</h3><p class="soft">Formation · 2025 à 2027</p></div></header>
+          <ul class="chips"><li>Développement pro</li></ul>
+          <p>Je suis l'évolution de l'accès à distance en entreprise : le modèle Zero Trust, qui vérifie chaque accès, et les failles des VPN classiques, très visés par les attaquants. Le sujet vient de mon travail sur les VPN WireGuard chez SIPCO (P02), et je l'ai mis en pratique dans le projet ZeroStart (F18 à F23).</p>
+          <div class="flow-wrap"><h4>Ma méthode</h4><ol class="flow"><li>Collecter : flux RSS dans Feedly, Google Alerts</li><li>Filtrer : sources de référence (ANSSI, NIST, CERT-FR)</li><li>Analyser : ce que ça change pour un prestataire comme SIPCO</li><li>Synthétiser : une fiche par sujet</li><li>Partager : sur ce portfolio</li></ol></div>
+          <ul class="proof-links">
+            <li><a href="index.html#veille">Ma page de veille et mes synthèses</a></li>
+            <li><a href="projet-zerostart.html">Sa mise en pratique : le projet ZeroStart</a></li>
+          </ul>
+        </article>
+
+        <article class="block rea" id="F06">
+          <header class="rea-head"><span class="rea-code">F06</span><div><h3>Refonte du portfolio (nouveau design, pages projets détaillées)</h3><p class="soft">Formation, 2e année · Octobre 2026</p></div></header>
+          <ul class="chips"><li>Présence en ligne</li><li>Développement pro</li></ul>
+          <p>Refonte complète du site : nouveau design avec mode sombre, animations au défilement, une page par projet, et cette page qui relie chaque ligne du tableau de synthèse à ses preuves.</p>
+          <ul class="proof-links">
+            <li><a href="projet-datto.html">Page projet Datto RMM</a></li>
+            <li><a href="projet-albatros.html">Page projet Albatros</a></li>
+            <li><a href="https://github.com/ekipadonf/portfolio-e5/commits/" target="_blank" rel="noopener">L'historique des modifications sur GitHub</a></li>
+          </ul>
+        </article>
+
+        <!-- Albatros : un TP découpé en étapes -->
+        <div class="block ink rea-group">
+          <h3>TP Albatros, octobre 2026</h3>
+          <p>Les lignes F07 à F17 sont les étapes d'un même projet : monter tout le système d'information d'une PME fictive de 50 postes sur trois machines virtuelles. <a href="projet-albatros.html">Voir la page du projet</a>.</p>
+        </div>
+
+        <article class="block rea" id="F07">
+          <header class="rea-head"><span class="rea-code">F07</span><div><h3>Domaine Active Directory (OU, comptes utilisateurs, groupe GG-IT)</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Création du domaine <strong>albatros.local</strong> sur SRV-DC01, avec une arborescence d'unités d'organisation (utilisateurs, ordinateurs, groupes), les comptes des salariés, un compte de service en lecture seule pour GLPI et le groupe <strong>GG-IT</strong> pour l'équipe informatique.</p>
+          <figure class="proof-out">
+            <pre>PS SRV-DC01&gt; Get-ADOrganizationalUnit ...
+Name         DistinguishedName
+ALBATROS     OU=ALBATROS,DC=albatros,DC=local
+Utilisateurs OU=Utilisateurs,OU=ALBATROS,DC=albatros,DC=local
+Ordinateurs  OU=Ordinateurs,OU=ALBATROS,DC=albatros,DC=local
+Groupes      OU=Groupes,OU=ALBATROS,DC=albatros,DC=local
+
+SamAccountName Enabled Description
+ibra.him       True
+pao.la         True
+sam.mi         True
+svc-glpi       True    Compte de liaison LDAP GLPI (lecture seule)
+
+Membres de GG-IT : ibra.him</pre>
+            <figcaption>Unités d'organisation, comptes et groupe, relevés sur le contrôleur de domaine le 06/10/2026.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="F08">
+          <header class="rea-head"><span class="rea-code">F08</span><div><h3>GPO de proxy et jonction du poste WKS-01 au domaine</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Jonction du poste Windows 11 au domaine, puis création de la GPO <strong>GPO-Proxy-Standard</strong> qui impose le proxy à tous les navigateurs et empêche l'utilisateur de le modifier. Les réglages utilisateur ne s'appliquaient pas : j'ai activé le mode de bouclage pour corriger le problème.</p>
+          <figure class="proof-out">
+            <pre>PS SRV-DC01&gt; Get-GPInheritance -Target 'OU=Ordinateurs,...'
+DisplayName        Enabled Enforced Target
+GPO-Proxy-Standard    True    False ou=ordinateurs,ou=albatros,dc=albatros,dc=local
+
+PS WKS-01&gt; Get-CimInstance Win32_ComputerSystem
+Name         : WKS-01
+Domain       : albatros.local
+PartOfDomain : True
+Canal sécurisé avec le DC : True
+
+PS WKS-01&gt; test du proxy
+TcpTestSucceeded : True              (port 3128 du proxy)
+HTTP via proxy (example.com) : 200
+Portail GLPI (exception proxy) : 200</pre>
+            <figcaption>La GPO liée à l'OU des ordinateurs, le poste dans le domaine et la navigation qui passe bien par le proxy.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="F09">
+          <header class="rea-head"><span class="rea-code">F09</span><div><h3>Serveur Debian, Docker et proxy Squid</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Installation de SRV-LNX01 sous Debian 13 avec une adresse IP fixe, puis de Docker. Tous les services du TP tournent en conteneurs, à commencer par le proxy <strong>Squid</strong> qui filtre la navigation des postes.</p>
+          <figure class="proof-out">
+            <pre>user@srv-lnx01:~$ sudo docker ps
+NAMES                    STATUS                  PORTS
+squid                    Up About an hour        3128->3128/tcp
+glpi-glpi-1              Up 9 minutes (healthy)  8080->80/tcp
+glpi-db-1                Up 10 minutes (healthy)
+zabbix-zabbix-server-1   Up 53 minutes (healthy) 10051->10051/tcp
+zabbix-zabbix-web-1      Up About an hour (healthy) 8081->8080/tcp
+zabbix-zabbix-agent-1    Up About an hour
+zabbix-db-1              Up About an hour (healthy)
+logs-grafana-1           Up 40 minutes (healthy) 3000->3000/tcp
+logs-loki-1              Up 40 minutes (healthy) 3100->3100/tcp
+logs-promtail-1          Up 40 minutes
+backup-minio-1           Up 32 minutes (healthy) 9000-9001->9000-9001/tcp</pre>
+            <figcaption>Les 11 conteneurs du mini-SI en fonctionnement sur SRV-LNX01.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="F10">
+          <header class="rea-head"><span class="rea-code">F10</span><div><h3>Installation de GLPI et authentification AD (LDAP, habilitations)</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>GLPI 11 est relié à l'Active Directory : les salariés se connectent avec leur compte du domaine. Une règle donne automatiquement le profil <strong>Technicien</strong> aux membres du groupe GG-IT, les autres arrivent sur le portail simplifié.</p>
+          <div class="proofs">
+            <figure class="figure"><button type="button" aria-label="Agrandir : annuaire LDAP"><img src="assets/img/albatros/glpi-03-annuaire-ldap-ad.jpg" alt="Configuration de l'annuaire LDAP AD Albatros dans GLPI" width="1568" height="757" loading="lazy" decoding="async" /></button><figcaption>L'annuaire AD déclaré dans GLPI, avec le compte de service en lecture seule.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : règle d'habilitation"><img src="assets/img/albatros/glpi-04-regle-gg-it-technician.jpg" alt="Règle GLPI qui donne le profil Technicien au groupe GG-IT" width="1568" height="757" loading="lazy" decoding="async" /></button><figcaption>La règle d'habilitation : groupe GG-IT, profil Technicien.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : portail utilisateur"><img src="assets/img/albatros/glpi-01-portail-self-service-ibra.him.jpg" alt="Portail self-service GLPI ouvert avec un compte du domaine" width="1568" height="757" loading="lazy" decoding="async" /></button><figcaption>Connexion d'un salarié avec son compte du domaine.</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="block rea" id="F11">
+          <header class="rea-head"><span class="rea-code">F11</span><div><h3>Paramétrage du helpdesk GLPI (catégories, SLA, gabarit de ticket)</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Incidents</li><li>Mise à disposition</li></ul>
+          <p>Mise en place du support : catégories de tickets, niveau de service (prise en charge en 1 h, résolution en 8 h) et gabarit de ticket, pour que chaque demande soit bien orientée et traitée dans les délais.</p>
+          <div class="proofs">
+            <figure class="figure"><button type="button" aria-label="Agrandir : catégories"><img src="assets/img/albatros/glpi-05-categories.jpg" alt="Catégories de tickets dans GLPI" width="1568" height="757" loading="lazy" decoding="async" /></button><figcaption>Les catégories de tickets.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : SLA"><img src="assets/img/albatros/glpi-06-sla.jpg" alt="Niveaux de service (SLA) dans GLPI" width="1568" height="757" loading="lazy" decoding="async" /></button><figcaption>Le niveau de service : 1 h pour la prise en charge, 8 h pour la résolution.</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="block rea" id="F12">
+          <header class="rea-head"><span class="rea-code">F12</span><div><h3>Supervision Zabbix (agents, scénarios web)</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Incidents</li></ul>
+          <p>Zabbix surveille les deux serveurs grâce à des agents (disponibilité, mémoire, disque) et teste toutes les minutes le portail GLPI et le proxy avec des scénarios web. Une panne déclenche une alerte en moins d'une minute.</p>
+          <div class="proofs">
+            <figure class="figure"><button type="button" aria-label="Agrandir : hôtes supervisés"><img src="assets/img/albatros/zabbix-02-hotes-supervises.jpg" alt="Hôtes supervisés dans Zabbix" width="1568" height="759" loading="lazy" decoding="async" /></button><figcaption>Les hôtes supervisés et leurs agents.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : scénarios web"><img src="assets/img/albatros/zabbix-03-scenarios-web-glpi-proxy.jpg" alt="Scénarios web Zabbix pour GLPI et le proxy" width="1568" height="759" loading="lazy" decoding="async" /></button><figcaption>Les scénarios web qui testent GLPI et le proxy.</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="block rea" id="F13">
+          <header class="rea-head"><span class="rea-code">F13</span><div><h3>Centralisation des journaux (Grafana, Loki, Promtail)</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Incidents</li></ul>
+          <p>Promtail collecte les journaux des conteneurs, du proxy et de GLPI et les envoie à Loki. Grafana réunit ces journaux et les mesures de Zabbix dans un tableau de bord « Santé SI », utile pour diagnostiquer un incident.</p>
+          <div class="proofs">
+            <figure class="figure"><button type="button" aria-label="Agrandir : tableau de bord"><img src="assets/img/albatros/grafana-01-tableau-de-bord-sante-si.jpg" alt="Tableau de bord Grafana Santé SI Albatros" width="1568" height="759" loading="lazy" decoding="async" /></button><figcaption>Le tableau de bord « Santé SI Albatros ».</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : journaux Loki"><img src="assets/img/albatros/grafana-02-journaux-loki.jpg" alt="Journaux centralisés dans Loki, affichés dans Grafana" width="1568" height="759" loading="lazy" decoding="async" /></button><figcaption>Les journaux centralisés, consultés dans Grafana.</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="block rea" id="F14">
+          <header class="rea-head"><span class="rea-code">F14</span><div><h3>Sauvegardes automatisées restic vers MinIO et test de restauration</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Chaque nuit à 2 h, un minuteur systemd lance la sauvegarde chiffrée des bases GLPI et Zabbix vers MinIO, avec une conservation de 7 jours et 4 semaines. Une restauration de fichiers a été testée pour vérifier que les sauvegardes sont exploitables.</p>
+          <figure class="proof-out">
+            <pre>user@srv-lnx01:~$ restic snapshots
+ID        Time                 Host       Tags    Size
+aa01a7d6  2026-10-06 12:42:35  SRV-LNX01  glpi    405.562 MiB
+fe8e519b  2026-10-06 12:42:43  SRV-LNX01  zabbix    4.602 MiB
+40075e17  2026-10-06 13:13:16  SRV-LNX01  glpi    404.153 MiB
+d4b3055f  2026-10-06 13:13:22  SRV-LNX01  zabbix    4.649 MiB
+Compression Space Saving: 72.64%
+
+user@srv-lnx01:~$ systemctl list-timers albatros-backup.timer
+NEXT                          UNIT                  ACTIVATES
+Wed 2026-10-07 02:03:56 CEST  albatros-backup.timer albatros-backup.service
+... sauvegarde Zabbix OK
+... Finished albatros-backup.service</pre>
+            <figcaption>Les sauvegardes présentes dans le dépôt et la prochaine exécution planifiée.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="F15">
+          <header class="rea-head"><span class="rea-code">F15</span><div><h3>Traitement de 3 incidents simulés (tickets GLPI, base de connaissances)</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Incidents</li></ul>
+          <p>Trois pannes ont été provoquées puis résolues : GLPI qui ne répond plus (rétabli en 1 min 18 s), base de données corrompue (voir F16) et GPO du proxy désactivée (5 min 30 s). Chacune a son ticket et sa fiche dans la base de connaissances.</p>
+          <div class="proofs">
+            <figure class="figure"><button type="button" aria-label="Agrandir : alertes Zabbix"><img src="assets/img/albatros/zabbix-01-historique-alertes-incidents.jpg" alt="Historique des alertes Zabbix pendant les incidents" width="1568" height="759" loading="lazy" decoding="async" /></button><figcaption>Les alertes Zabbix déclenchées puis résolues.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : tickets"><img src="assets/img/albatros/glpi-02-tickets-1-a-4.jpg" alt="Liste des tickets GLPI des incidents" width="1568" height="757" loading="lazy" decoding="async" /></button><figcaption>Un ticket par incident dans GLPI.</figcaption></figure>
+            <figure class="figure"><button type="button" aria-label="Agrandir : base de connaissances"><img src="assets/img/albatros/glpi-07-base-de-connaissances-runbooks.jpg" alt="Fiches de résolution dans la base de connaissances GLPI" width="1568" height="757" loading="lazy" decoding="async" /></button><figcaption>Les fiches de résolution dans la base de connaissances.</figcaption></figure>
+          </div>
+          <figure class="proof-out">
+            <pre>Incident 1, GLPI inaccessible
+PANNE                 12:52:04
+DÉTECTION ZABBIX      12:53:02
+DÉBUT RÉSOLUTION      12:53:18
+SERVICE RÉTABLI       12:53:22
+ALERTE ZABBIX RÉSOLUE 12:54:04</pre>
+            <figcaption>Chronologie relevée pendant l'incident 1.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="F16">
+          <header class="rea-head"><span class="rea-code">F16</span><div><h3>Plan de reprise d'activité testé (restauration de GLPI en 2 min 18 s)</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mode projet</li></ul>
+          <p>La base de GLPI a été volontairement corrompue. Grâce au script de restauration, le service est revenu en <strong>2 min 18 s</strong> pour un objectif de 30 minutes, sans perte de données : mêmes tickets, mêmes fiches, mêmes comptes qu'avant la panne.</p>
+          <figure class="proof-out">
+            <pre>DERNIÈRE SAUVEGARDE   13:02:38
+État de référence     tickets=2 fiches_KB=1 utilisateurs=12
+PANNE (corruption DB) 13:02:57
+DÉTECTION ZABBIX      13:04:12
+DÉBUT RESTAURATION    13:04:22
+SERVICE RÉTABLI       13:05:15
+État après restauration tickets=2 fiches_KB=1 utilisateurs=12
+ALERTE ZABBIX RÉSOLUE 13:06:04</pre>
+            <figcaption>Chronologie du test de reprise : de la panne à l'alerte résolue.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="F17">
+          <header class="rea-head"><span class="rea-code">F17</span><div><h3>Albatros : dossier projet et documentation</h3><p class="soft">Formation, 2e année · TP Albatros, octobre 2026</p></div></header>
+          <ul class="chips"><li>Mode projet</li><li>Mise à disposition</li><li>Développement pro</li></ul>
+          <p>Rédaction du dossier projet : architecture, étapes de déploiement, captures, incidents et plan de reprise, avec les preuves techniques (résultats de commandes, rapports de GPO). Les fiches de la base de connaissances permettent à un collègue de résoudre seul les mêmes pannes.</p>
+          <ul class="proof-links">
+            <li><a href="projet-albatros.html">La page du projet Albatros</a></li>
+            <li><span class="todo">À ajouter si tu veux : le dossier projet en PDF (après relecture pour retirer les mots de passe du lab)</span></li>
+          </ul>
+        </article>
+
+        <!-- ZeroStart : un projet personnel découpé en étapes -->
+        <div class="block ink rea-group">
+          <h3>Projet ZeroStart, octobre 2026</h3>
+          <p>Les lignes F18 à F23 sont les étapes d'un projet personnel : remplacer le VPN d'une PME par un accès Zero Trust, monté en laboratoire sur quatre machines virtuelles. <a href="projet-zerostart.html">Voir la page du projet</a>.</p>
+        </div>
+
+        <article class="block rea" id="F18">
+          <header class="rea-head"><span class="rea-code">F18</span><div><h3>ZeroStart : cahier des charges et maquette de l'interface</h3><p class="soft">Projet personnel · Octobre 2026</p></div></header>
+          <ul class="chips"><li>Mode projet</li><li>Développement pro</li></ul>
+          <p>Rédaction du cahier des charges : problème du VPN classique, public visé (PME de 5 à 50 personnes), périmètre de la première version, besoins, exigences de sécurité, budget d'environ 10 € par mois, planning en cinq phases, risques et tests de réussite. Une maquette cliquable montre les six écrans de l'outil.</p>
+          <div class="flow-wrap"><h4>Les cinq phases prévues</h4><ol class="flow"><li>Cadrage : cahier des charges et maquette</li><li>Théorie : Zero Trust contre VPN, schéma d'architecture</li><li>Laboratoire monté à la main, avec une procédure par étape</li><li>Automatisation : script d'installation et interface web</li><li>Recette : tests, audit avant / après, dossier</li></ol></div>
+        </article>
+
+        <article class="block rea" id="F19">
+          <header class="rea-head"><span class="rea-code">F19</span><div><h3>Laboratoire VMware et pare-feu OPNsense (LAN, WAN, DHCP, DNS)</h3><p class="soft">Projet ZeroStart · Octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Quatre machines virtuelles sur un réseau privé commun. Seul le pare-feu OPNsense a une carte vers l'extérieur : tout le trafic passe donc par lui. Il fournit l'adressage du LAN, le DHCP et le DNS.</p>
+          <figure class="proof-out">
+            <pre>Machine        Système                 Adresse
+OPSENSE        OPNsense 26.7           LAN 10.10.10.1 · WAN 192.168.52.10
+SRV-ZT         Debian 13 (sans GUI)    10.10.10.10 (fixe)
+SRV-INTRANET   Debian 13               10.10.10.20
+CLIENT-PC      Debian 13 + Xfce        DHCP 10.10.10.100 à .200
+
+Tests : ping 10.10.10.1 depuis le LAN, ping 1.1.1.1, navigation web</pre>
+            <figcaption>Plan d'adressage du laboratoire.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="F20">
+          <header class="rea-head"><span class="rea-code">F20</span><div><h3>Serveur Debian, Docker et fournisseur d'identité Authentik (groupes, utilisateurs)</h3><p class="soft">Projet ZeroStart · Octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Installation de SRV-ZT avec une adresse fixe, Docker et un accès SSH depuis le poste d'administration. Authentik y tourne en conteneurs, avec ses secrets générés aléatoirement. Les droits seront donnés par groupe : admins-it, compta et employes.</p>
+          <figure class="proof-out">
+            <pre># /etc/network/interfaces sur SRV-ZT
+auto ens33
+iface ens33 inet static
+    address 10.10.10.10/24
+    gateway 10.10.10.1
+
+# Authentik
+docker compose pull &amp;&amp; docker compose up -d
+Groupes : admins-it · compta (alice) · employes</pre>
+            <figcaption>Adresse fixe du serveur et mise en route d'Authentik.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="F21">
+          <header class="rea-head"><span class="rea-code">F21</span><div><h3>Nom de domaine DuckDNS, split DNS et redirections de ports</h3><p class="soft">Projet ZeroStart · Octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Le nom gratuit <strong>zerostart.duckdns.org</strong> pointe vers le pare-feu. Sur OPNsense, un split DNS envoie les postes du LAN directement vers SRV-ZT, et seuls deux ports sont redirigés.</p>
+          <figure class="proof-out">
+            <pre>Port   Protocole  Vers               Sert à
+443    TCP        10.10.10.10:443    HTTPS (Authentik, NetBird) via Traefik
+3478   UDP        10.10.10.10:3478   STUN pour les clients NetBird
+
+Split DNS (Unbound) : auth.* et netbird.zerostart.duckdns.org -&gt; 10.10.10.10</pre>
+            <figcaption>Les seules ouvertures du pare-feu, et la résolution interne.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="F22">
+          <header class="rea-head"><span class="rea-code">F22</span><div><h3>Reverse proxy Traefik et certificat HTTPS Let's Encrypt</h3><p class="soft">Projet ZeroStart · Octobre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Traefik reçoit tout le HTTPS et l'envoie au bon conteneur selon le nom demandé. Le certificat <strong>*.zerostart.duckdns.org</strong> est obtenu par un challenge DNS, qui fonctionne même si le serveur n'est pas joignable depuis Internet. Authentik répond ensuite en HTTPS avec un cadenas valide.</p>
+          <figure class="proof-out">
+            <pre>services:
+  traefik:
+    image: traefik:v3.6
+    ports: ["443:443"]
+    command:
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.le.acme.dnschallenge.provider=duckdns</pre>
+            <figcaption>Extrait de la configuration de Traefik (le jeton DuckDNS reste dans un fichier .env non publié).</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="F23">
+          <header class="rea-head"><span class="rea-code">F23</span><div><h3>ZeroStart : documentation du lab et résolution des problèmes rencontrés</h3><p class="soft">Projet ZeroStart · Octobre 2026</p></div></header>
+          <ul class="chips"><li>Incidents</li><li>Développement pro</li></ul>
+          <p>Chaque étape est documentée avec son résultat attendu et ses tests. Les pannes rencontrées sont notées avec leur cause et leur solution, par exemple des réponses HTTPS qui repartaient par la mauvaise passerelle à cause de l'option « reply-to » d'OPNsense.</p>
+          <div class="flow-wrap"><h4>Prochaines étapes</h4><ol class="flow"><li>NetBird relié à Authentik</li><li>Connecteur vers le LAN sur SRV-INTRANET</li><li>Règles d'accès par groupe et double authentification</li><li>Audit avant / après avec nmap</li></ol></div>
+          <ul class="proof-links"><li><a href="projet-zerostart.html">La page du projet, avec le tableau des problèmes rencontrés</a></li></ul>
+        </article>
+      </div>
+
+      <!-- ============== ENTREPRISE, 1RE ANNÉE ============== -->
+      <h2 class="rea-section">En milieu professionnel, 1re année</h2>
+      <div class="blocks">
+        <div class="block ink rea-group">
+          <h3>SIPCO, agence de Vitré</h3>
+          <p>Prestataire informatique pour les professionnels et les particuliers. J'y suis en alternance depuis novembre 2025.</p>
+        </div>
+
+        <article class="block rea" id="P01">
+          <header class="rea-head"><span class="rea-code">P01</span><div><h3>Configuration de boîtes mail Outlook via Microsoft 365 Admin</h3><p class="soft">SIPCO, 1re année</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Incidents</li><li>Mise à disposition</li><li>Développement pro</li></ul>
+          <p>Création et configuration de boîtes mail pour des clients depuis le centre d'administration Microsoft 365, puis configuration d'Outlook sur le poste de l'utilisateur. <span class="todo">À compléter : contexte (nouvel arrivant, migration…) et nombre de boîtes</span></p>
+          <div class="flow-wrap"><h4>Déroulé</h4><ol class="flow"><li>Demande du client : nouvel arrivant ou nouvelle adresse</li><li>Création de l'utilisateur et attribution de la licence dans Microsoft 365 Admin</li><li>Configuration du compte dans Outlook sur le poste</li><li>Test d'envoi et de réception</li><li>Explications à l'utilisateur</li></ol></div>
+        </article>
+
+        <article class="block rea" id="P02">
+          <header class="rea-head"><span class="rea-code">P02</span><div><h3>Configuration d'un VPN WireGuard</h3><p class="soft">SIPCO, 1re année</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mode projet</li><li>Mise à disposition</li><li>Développement pro</li></ul>
+          <p>Mise en place d'un accès à distance sécurisé pour un client avec WireGuard : génération des clés, configuration du serveur et du client, test de la connexion. <span class="todo">À compléter : pour quel client et quel besoin</span></p>
+          <div class="flow-wrap"><h4>Déroulé</h4><ol class="flow"><li>Analyse du besoin d'accès à distance</li><li>Installation de WireGuard et génération des paires de clés</li><li>Configuration du serveur : port, adresses du tunnel, pairs autorisés</li><li>Fichier de configuration du client</li><li>Test de connexion et d'accès aux ressources</li></ol></div>
+        </article>
+
+        <article class="block rea" id="P03">
+          <header class="rea-head"><span class="rea-code">P03</span><div><h3>Création de règles sur un routeur</h3><p class="soft">SIPCO, 1re année</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Incidents</li><li>Mise à disposition</li><li>Développement pro</li></ul>
+          <p>Création de règles sur le routeur d'un client pour répondre à une demande (ouverture ou blocage de flux, redirection de port). <span class="todo">À compléter : la demande, le matériel et la règle créée</span></p>
+          <div class="flow-wrap"><h4>Déroulé</h4><ol class="flow"><li>Analyse de la demande</li><li>Identification du flux : adresse, port, protocole</li><li>Création de la règle sur le routeur</li><li>Test depuis l'extérieur ou le réseau interne</li><li>Documentation de la modification</li></ol></div>
+        </article>
+
+        <article class="block rea" id="P04">
+          <header class="rea-head"><span class="rea-code">P04</span><div><h3>Datto RMM : recensement du parc client et déploiement de l'agent</h3><p class="soft">SIPCO, 1re année · 2025</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Pour chaque client, je recense ses appareils puis j'installe l'agent Datto sur chaque machine. Elles sont alors rangées sous le nom du client dans la console, comme les 83 appareils d'AJUP.</p>
+          <div class="proofs one">
+            <figure class="figure"><button type="button" aria-label="Agrandir : parc AJUP"><img src="assets/img/Datto_RMM_Parc_AJUP_anonymise.jpg" alt="Liste des 83 appareils d'AJUP dans Datto RMM" width="1800" height="930" loading="lazy" decoding="async" /></button><figcaption>Le parc d'AJUP dans Datto RMM (données anonymisées).</figcaption></figure>
+          </div>
+          <ul class="proof-links"><li><a href="projet-datto.html">La page du projet Datto RMM</a></li></ul>
+        </article>
+
+        <article class="block rea" id="P05">
+          <header class="rea-head"><span class="rea-code">P05</span><div><h3>Datto RMM : supervision et mises à jour Windows à distance (AJUP, 83 appareils)</h3><p class="soft">SIPCO, 1re année · 2025</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Incidents</li></ul>
+          <p>Depuis la console, je surveille l'état de chaque appareil (matériel, antivirus, dernière sauvegarde, garantie) et je contrôle l'état de Windows Update pour déployer les mises à jour à distance.</p>
+          <div class="proofs one">
+            <figure class="figure"><button type="button" aria-label="Agrandir : fiche d'un appareil"><img src="assets/img/Datto_RMM_Fiche_AJUP_anonymise.jpg" alt="Fiche détaillée d'un poste dans Datto RMM" width="1667" height="890" loading="lazy" decoding="async" /></button><figcaption>La fiche d'un poste : système, matériel, sécurité et mises à jour (données anonymisées).</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="block rea" id="P06">
+          <header class="rea-head"><span class="rea-code">P06</span><div><h3>Datto RMM : prise en main à distance et traitement des alertes en tickets</h3><p class="soft">SIPCO, 1re année · 2025</p></div></header>
+          <ul class="chips"><li>Incidents</li></ul>
+          <p>Quand un appareil remonte une alerte, elle peut devenir un ticket d'intervention. Je me connecte alors au poste à distance pour régler le problème sans me déplacer.</p>
+          <div class="flow-wrap"><h4>Déroulé</h4><ol class="flow"><li>Alerte remontée par l'agent Datto</li><li>Création ou mise à jour du ticket</li><li>Prise en main à distance du poste</li><li>Résolution du problème</li><li>Clôture du ticket et information du client</li></ol></div>
+        </article>
+        <article class="block rea" id="P07">
+          <header class="rea-head"><span class="rea-code">P07</span><div><h3>Installation et configuration de postes de travail</h3><p class="soft">SIPCO · Mission récurrente depuis novembre 2025</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Préparation de nouveaux postes pour les clients : installation de Windows, des pilotes et des logiciels, mises à jour, création du compte utilisateur, puis remise du poste à l'utilisateur.</p>
+          <div class="flow-wrap"><h4>Déroulé</h4><ol class="flow"><li>Réception et inventaire : modèle, numéro de série</li><li>Installation de Windows et des pilotes</li><li>Mises à jour et logiciels du client</li><li>Compte utilisateur et récupération des données</li><li>Remise du poste et explications</li></ol></div>
+        </article>
+
+        <article class="block rea" id="P08">
+          <header class="rea-head"><span class="rea-code">P08</span><div><h3>Dépannage sur site : diagnostic et remplacement de composants</h3><p class="soft">SIPCO · Mission récurrente depuis novembre 2025</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Incidents</li></ul>
+          <p>Diagnostic de pannes matérielles sur des ordinateurs portables et des tours, puis remplacement du composant en cause (disque, mémoire, alimentation…) et vérification du bon fonctionnement.</p>
+          <div class="flow-wrap"><h4>Déroulé</h4><ol class="flow"><li>Écoute du client et constat de la panne</li><li>Diagnostic et identification du composant en cause</li><li>Sauvegarde des données si nécessaire</li><li>Remplacement du composant</li><li>Tests et restitution au client</li></ol></div>
+        </article>
+
+        <article class="block rea" id="P09">
+          <header class="rea-head"><span class="rea-code">P09</span><div><h3>Migration vers Windows 11 : vérification des prérequis et activation du TPM 2.0</h3><p class="soft">SIPCO · Mission récurrente depuis novembre 2025</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mode projet</li><li>Mise à disposition</li></ul>
+          <p>Avec la fin du support de Windows 10, je vérifie si chaque poste peut passer à Windows 11 (processeur, TPM 2.0, démarrage sécurisé). Quand le TPM est désactivé, je l'active dans le BIOS, puis je lance la mise à niveau.</p>
+          <div class="flow-wrap"><h4>Déroulé</h4><ol class="flow"><li>Contrôle de compatibilité : processeur, TPM 2.0, démarrage sécurisé</li><li>Activation du TPM 2.0 dans le BIOS ou l'UEFI si besoin</li><li>Sauvegarde des données</li><li>Mise à niveau vers Windows 11</li><li>Vérifications et prise en main par l'utilisateur</li></ol></div>
+        </article>
+
+        <article class="block rea" id="P10">
+          <header class="rea-head"><span class="rea-code">P10</span><div><h3>Sauvegarde des données et clonage de disque</h3><p class="soft">SIPCO · Mission récurrente depuis novembre 2025</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Incidents</li></ul>
+          <p>Avant une intervention ou le remplacement d'un disque, je sauvegarde les données du client puis je clone l'ancien disque vers le nouveau, pour que l'utilisateur retrouve son poste à l'identique.</p>
+          <div class="flow-wrap"><h4>Déroulé</h4><ol class="flow"><li>Sauvegarde des données du client</li><li>Branchement du nouveau disque</li><li>Clonage de l'ancien disque vers le nouveau</li><li>Remplacement et démarrage sur le nouveau disque</li><li>Vérification des données et des logiciels</li></ol></div>
+        </article>
+
+      </div>
+
+      <!-- ============== ENTREPRISE, 2E ANNÉE ============== -->
+      <h2 class="rea-section">En milieu professionnel, 2e année</h2>
+      <div class="blocks">
+        <div class="block ink rea-group">
+          <h3>Projet PXE, SIPCO, novembre 2026</h3>
+          <p>Les lignes P11 à P17 sont les étapes d'un même projet : remplacer les clés USB de dépannage de l'atelier par un démarrage par le réseau. Le projet est en phase de laboratoire. <a href="projet-pxe.html">Voir la page du projet</a>.</p>
+        </div>
+
+        <article class="block rea" id="P11">
+          <header class="rea-head"><span class="rea-code">P11</span><div><h3>PXE : analyse du besoin et choix de la solution (remplacer les clés Ventoy de l'atelier)</h3><p class="soft">SIPCO, 2e année · Novembre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mode projet</li></ul>
+          <p>À l'atelier, les PC des clients sont dépannés avec des clés USB Ventoy : il faut les tenir à jour, elles se perdent et s'usent. L'idée : faire démarrer les PC par le réseau sur un menu d'outils et d'ISO, centralisé sur un serveur. J'ai retenu <strong>iVentoy</strong>, qui reprend le principe de Ventoy, et je l'ai d'abord testé dans un laboratoire qui imite le réseau de l'entreprise.</p>
+          <div class="flow-wrap"><h4>Démarche</h4><ol class="flow"><li>Constat : clés USB à maintenir une par une</li><li>Objectif : un menu de démarrage réseau unique</li><li>Contrainte : ne pas toucher au DHCP de l'entreprise</li><li>Choix : iVentoy en mode proxyDHCP</li><li>Validation en laboratoire avant toute production</li></ol></div>
+        </article>
+
+        <article class="block rea" id="P12">
+          <header class="rea-head"><span class="rea-code">P12</span><div><h3>Labo simulant le réseau de l'entreprise : DHCP dnsmasq, routage et pare-feu nftables</h3><p class="soft">SIPCO, 2e année · Novembre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Sous VMware Workstation, un réseau isolé reproduit l'atelier. SRV-PXE01 joue le DHCP de l'entreprise avec dnsmasq, sans aucune option PXE, et sert de routeur vers Internet. Son pare-feu nftables bloque tout par défaut et n'ouvre que le strict nécessaire.</p>
+          <figure class="proof-out">
+            <pre># /etc/dnsmasq.d/pxe.conf (DHCP « d'entreprise », sans PXE)
+interface=ens37
+bind-interfaces
+dhcp-range=10.10.10.100,10.10.10.150,255.255.255.0,12h
+dhcp-option=option:router,10.10.10.10
+dhcp-authoritative
+
+# nftables : politique par défaut
+input   policy drop   (sauf SSH côté administration, DHCP/DNS/TFTP/HTTP côté labo)
+forward policy drop   (sauf LAN-PXE vers Internet)
+NAT masquerade de 10.10.10.0/24</pre>
+            <figcaption>Le DHCP simulé et les règles du pare-feu.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="P13">
+          <header class="rea-head"><span class="rea-code">P13</span><div><h3>Démarrage réseau PXE en BIOS, UEFI et Secure Boot (dnsmasq, TFTP)</h3><p class="soft">SIPCO, 2e année · Novembre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Avant iVentoy, j'ai monté un PXE « classique » pour comprendre le mécanisme : le DHCP indique le fichier de démarrage, envoyé par TFTP. Les PC récents (UEFI) et anciens (BIOS) ne demandent pas le même fichier : le serveur reconnaît l'architecture du client et répond en conséquence.</p>
+          <figure class="proof-out">
+            <pre>enable-tftp
+tftp-root=/srv/tftp
+dhcp-match=set:efi-x86_64,option:client-arch,7
+dhcp-match=set:efi-x86_64,option:client-arch,9
+dhcp-boot=tag:efi-x86_64,bootnetx64.efi   # UEFI
+dhcp-boot=tag:!efi-x86_64,pxelinux.0      # BIOS
+
+Validé : démarrage BIOS, UEFI, et UEFI avec Secure Boot</pre>
+            <figcaption>Le choix du fichier de démarrage selon le type de PC.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="P14">
+          <header class="rea-head"><span class="rea-code">P14</span><div><h3>Installation automatisée de Debian par preseed</h3><p class="soft">SIPCO, 2e année · Novembre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>Un fichier de réponses (preseed), servi par nginx sur le réseau du labo, installe Debian sans aucune question. L'entrée du menu est volontairement placée après l'installation normale et n'est jamais choisie par défaut, car elle efface le disque.</p>
+          <figure class="proof-out">
+            <pre># Entrée ajoutée au menu GRUB du serveur TFTP
+menuentry "Installation automatique (preseed) - EFFACE LE DISQUE" {
+    linux ... auto=true priority=critical url=http://10.10.10.10/preseed.cfg
+}</pre>
+            <figcaption>Le nom de l'entrée prévient l'utilisateur du risque.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="P15">
+          <header class="rea-head"><span class="rea-code">P15</span><div><h3>Serveur iVentoy en mode proxyDHCP, sans toucher au DHCP existant</h3><p class="soft">SIPCO, 2e année · Novembre 2026</p></div></header>
+          <ul class="chips"><li>Patrimoine</li><li>Mise à disposition</li></ul>
+          <p>iVentoy est installé sur un serveur Debian séparé, avec une archive dont j'ai vérifié l'empreinte SHA-256. En mode <strong>proxyDHCP</strong>, il ajoute seulement les informations de démarrage, pendant que le DHCP existant continue de donner les adresses : aucune modification n'est nécessaire sur le réseau de l'entreprise. Les ISO sont rangées par dossier, et le menu reprend cette arborescence.</p>
+          <figure class="proof-out">
+            <pre>iVentoy Free 1.0.49 (Linux x86_64), empreinte SHA-256 vérifiée
+DHCP Server Mode : ProxyNet
+Carte de service : 10.10.10.20 (réseau du labo uniquement)
+Secure Boot      : Standard
+
+Ports en écoute : UDP 67 et 4011 (proxyDHCP), UDP 69 (TFTP), TCP 16000
+ISO : iso/linux · iso/windows · iso/depannage</pre>
+            <figcaption>Configuration du serveur iVentoy.</figcaption>
+          </figure>
+        </article>
+
+        <article class="block rea" id="P16">
+          <header class="rea-head"><span class="rea-code">P16</span><div><h3>Tests de démarrage des ISO en BIOS et UEFI Secure Boot</h3><p class="soft">SIPCO, 2e année · Novembre 2026</p></div></header>
+          <ul class="chips"><li>Incidents</li><li>Mise à disposition</li></ul>
+          <p>Chaque mode de démarrage est testé sur une machine cliente du labo, sans désactiver le Secure Boot ni ajouter de clé.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Test</th><th>Résultat</th></tr></thead>
+              <tbody>
+                <tr><td>Client BIOS, adresse donnée par le DHCP sans option de démarrage</td><td>Menu iVentoy affiché, ISO Debian démarrée</td></tr>
+                <tr><td>Client UEFI avec Secure Boot actif</td><td>ISO Debian démarrée</td></tr>
+                <tr><td>Outils de dépannage et installation de Windows 11</td><td>À tester</td></tr>
+                <tr><td>Redémarrage du serveur, service relancé seul</td><td>À faire</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="block rea" id="P17">
+          <header class="rea-head"><span class="rea-code">P17</span><div><h3>PXE : documentation, problèmes rencontrés et préparation de la mise en production</h3><p class="soft">SIPCO, 2e année · Novembre 2026</p></div></header>
+          <ul class="chips"><li>Incidents</li><li>Mode projet</li><li>Développement pro</li></ul>
+          <p>Chaque piège est documenté pour ne pas le refaire, et la mise en production est préparée avec une liste de points à valider avec mon responsable.</p>
+          <div class="flow-wrap"><h4>Avant la mise en production</h4><ol class="flow"><li>Identifier le type de DHCP de l'entreprise</li><li>Limiter l'interface d'administration au poste de l'administrateur</li><li>Vérifier les licences des outils de dépannage</li><li>Étudier la partie propriétaire d'iVentoy et ses failles connues</li><li>Garder les clés USB en secours pour les portables sans prise réseau</li></ol></div>
+          <ul class="proof-links"><li><a href="projet-pxe.html">La page du projet, avec les problèmes rencontrés</a></li></ul>
+        </article>
+
+        <a class="block next" href="index.html#synthese">
+          <span class="soft">Revenir</span>
+          <strong>Au tableau de synthèse</strong>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="big" aria-hidden="true">Mathis Lemarié</p>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Mathis Lemarié</span>
+      <a href="#contenu">Revenir en haut</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Image agrandie">
+    <button type="button" class="close">Fermer</button>
+    <img src="" alt="" />
+  </dialog>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/fond.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/projet.js"></script>
+</body>
+</html>

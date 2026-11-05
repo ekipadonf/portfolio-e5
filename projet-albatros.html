@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-SI pour la PME Albatros, projet de Mathis Lemarié</title>
+  <meta name="description" content="Déploiement d'un mini-SI d'entreprise : Active Directory et GPO, helpdesk GLPI, supervision Zabbix, journaux Grafana et Loki, sauvegardes restic et plan de reprise testé." />
+  <link rel="canonical" href="https://ekipadonf.github.io/portfolio-e5/projet-albatros.html" />
+  <meta name="theme-color" content="#eef1ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1715" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://ekipadonf.github.io/portfolio-e5/projet-albatros.html" />
+  <meta property="og:title" content="Mini-SI pour la PME Albatros, projet de Mathis Lemarié" />
+  <meta property="og:description" content="Active Directory, GLPI, Zabbix, Grafana, sauvegardes et plan de reprise testé sur trois machines virtuelles." />
+  <meta property="og:image" content="https://ekipadonf.github.io/portfolio-e5/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>(function () { var d = document.documentElement, t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; d.dataset.theme = t; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim"); })();</script>
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="index.html#projets">Retour aux projets</a>
+      <a class="name" href="index.html">Mathis Lemarié</a>
+      <button class="theme-toggle" type="button" aria-label="Mode sombre" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="wrap project-hero">
+      <p class="context">Projet de formation, BTS SIO, octobre 2026</p>
+      <h1 class="vt-albatros">Un mini-SI pour la PME Albatros</h1>
+      <p class="lead">Annuaire, helpdesk, supervision, journaux et sauvegardes : tout le système d'information d'une PME de 50 postes, monté sur trois machines virtuelles.</p>
+    </section>
+
+    <div class="wrap">
+      <div class="blocks">
+        <div class="block s7">
+          <h3>La demande</h3>
+          <p>
+            Dans ce TP, notre équipe joue le service informatique interne d'Albatros, une PME fictive de 50 postes.
+            La direction veut un système d'information centralisé, supervisé et sauvegardé, qui consomme peu de ressources
+            et puisse être redéployé avec des scripts.
+          </p>
+          <p>
+            Le but final : prouver la <strong>continuité de service</strong> en traitant de vrais incidents
+            et en restaurant l'application critique, le helpdesk GLPI.
+          </p>
+        </div>
+
+        <div class="block ink s5">
+          <h3>En chiffres</h3>
+          <dl class="pairs stack">
+            <dt>Machines virtuelles</dt><dd class="num">3</dd>
+            <dt>Services conteneurisés</dt><dd class="num">11</dd>
+            <dt>Reprise après panne de la base</dt><dd class="num">2 min 18 s</dd>
+          </dl>
+          <p class="soft-on-ink">pour un objectif fixé à 30 minutes, sans aucune donnée perdue.</p>
+        </div>
+
+        <div class="block">
+          <h3>L'architecture</h3>
+          <div class="archi">
+            <div class="machine">
+              <p class="m-name">SRV-DC01</p>
+              <p class="m-os">Windows Server 2019, 192.168.205.10</p>
+              <ul class="lines">
+                <li>Active Directory et DNS</li>
+                <li>GPO de configuration des postes</li>
+                <li>Agent de supervision</li>
+              </ul>
+            </div>
+            <div class="machine main">
+              <p class="m-name">SRV-LNX01</p>
+              <p class="m-os">Debian 13 et Docker, 192.168.205.20</p>
+              <ul class="lines">
+                <li>Proxy Squid</li>
+                <li>Helpdesk GLPI</li>
+                <li>Supervision Zabbix</li>
+                <li>Grafana, Loki, Promtail</li>
+                <li>Sauvegardes MinIO et restic</li>
+              </ul>
+            </div>
+            <div class="machine">
+              <p class="m-name">WKS-01</p>
+              <p class="m-os">Windows 11, 192.168.205.100</p>
+              <ul class="lines">
+                <li>Poste membre du domaine</li>
+                <li>Proxy imposé par GPO</li>
+                <li>Page d'accueil : GLPI</li>
+              </ul>
+            </div>
+          </div>
+          <ul class="flows">
+            <li>Le poste navigue sur Internet uniquement à travers le proxy Squid, imposé par une GPO.</li>
+            <li>GLPI authentifie les utilisateurs auprès de l'Active Directory (LDAP).</li>
+            <li>Zabbix surveille les serveurs, le helpdesk et le proxy ; Grafana réunit ses mesures et les journaux de Loki.</li>
+            <li>Chaque nuit, restic sauvegarde les bases GLPI et Zabbix, chiffrées, dans MinIO.</li>
+          </ul>
+        </div>
+
+        <figure class="block figure s6">
+          <div class="shot-empty"><span class="todo">Capture à ajouter : GPMC avec la GPO proxy liée à l'OU</span></div>
+          <figcaption>La GPO qui impose le proxy à tous les postes du domaine.</figcaption>
+        </figure>
+        <figure class="block figure s6">
+          <button type="button" aria-label="Agrandir la liste des tickets"><img src="assets/img/albatros/glpi-02-tickets-1-a-4.jpg" alt="Liste des tickets GLPI, dont les trois incidents simulés" width="1568" height="757" loading="lazy" decoding="async" /></button>
+          <figcaption>Le helpdesk GLPI, connecté à l'Active Directory.</figcaption>
+        </figure>
+
+        <div class="block s6">
+          <h3>Annuaire et postes</h3>
+          <p>
+            Domaine <strong>albatros.local</strong> avec ses unités d'organisation, ses comptes et un groupe pour l'équipe informatique.
+            Une GPO impose le proxy à tous les navigateurs et services Windows, et empêche l'utilisateur de le modifier.
+          </p>
+        </div>
+        <div class="block s6">
+          <h3>Helpdesk</h3>
+          <p>
+            GLPI se connecte à l'AD : les membres du groupe informatique reçoivent automatiquement le profil technicien.
+            J'ai défini les catégories de tickets, un niveau de service (prise en charge en 1 h, résolution en 8 h) et une base de connaissances.
+          </p>
+        </div>
+        <div class="block s6">
+          <h3>Supervision et journaux</h3>
+          <p>
+            Zabbix surveille la disponibilité des serveurs, la mémoire et l'accès au portail GLPI.
+            Loki rassemble les journaux des conteneurs, du proxy et de GLPI. Grafana affiche le tout dans un tableau de bord « Santé SI ».
+          </p>
+        </div>
+        <div class="block s6">
+          <h3>Sauvegarde et reprise</h3>
+          <p>
+            Chaque nuit, un export des bases de données et des fichiers est envoyé, chiffré, dans MinIO,
+            avec une conservation de 7 jours et 4 semaines. Un script permet de restaurer GLPI en une commande.
+          </p>
+        </div>
+
+        <figure class="block figure">
+          <button type="button" aria-label="Agrandir le tableau de bord"><img src="assets/img/albatros/grafana-01-tableau-de-bord-sante-si.jpg" alt="Tableau de bord Grafana Santé SI Albatros" width="1568" height="759" loading="lazy" decoding="async" /></button>
+          <figcaption>Le tableau de bord qui réunit les mesures de Zabbix et les journaux de Loki.</figcaption>
+        </figure>
+
+        <div class="block">
+          <h3>Trois incidents simulés, détectés et résolus</h3>
+          <div class="table-scroll">
+            <table class="incidents">
+              <thead>
+                <tr><th>Incident</th><th>Détection</th><th>Résolution</th><th>Durée</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Le helpdesk GLPI ne répond plus</td>
+                  <td>Alerte Zabbix en 58 s</td>
+                  <td>Diagnostic (proxy, DNS, base, conteneur) puis redémarrage du service</td>
+                  <td>1 min 18 s</td>
+                </tr>
+                <tr>
+                  <td>La base de données de GLPI est corrompue</td>
+                  <td>Alerte Zabbix et erreurs dans Loki</td>
+                  <td>Restauration de la dernière sauvegarde : tous les tickets et comptes sont revenus</td>
+                  <td>2 min 18 s</td>
+                </tr>
+                <tr>
+                  <td>La GPO du proxy est désactivée par erreur</td>
+                  <td>Le poste n'apparaît plus dans les journaux du proxy</td>
+                  <td>Lien de la GPO réactivé, application forcée, vérification avec gpresult</td>
+                  <td>5 min 30 s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="soft">Chaque incident a son ticket GLPI et sa fiche dans la base de connaissances, pour qu'un collègue sache le résoudre la prochaine fois.</p>
+        </div>
+
+        <div class="block s7">
+          <h3>Problèmes rencontrés et solutions</h3>
+          <dl class="pairs stack qa">
+            <dt>Le proxy ne s'appliquait pas aux utilisateurs</dt>
+            <dd>La GPO était liée aux ordinateurs mais contenait des réglages utilisateur. J'ai activé le mode de bouclage pour qu'ils s'appliquent.</dd>
+            <dt>Une sauvegarde qui n'aurait jamais tourné</dt>
+            <dd>L'outil proposé par l'énoncé ne sait pas planifier de tâches. Je l'ai remplacé par un minuteur systemd, qui rattrape la sauvegarde si la machine était éteinte.</dd>
+            <dt>Des sauvegardes de base potentiellement incohérentes</dt>
+            <dd>Copier les fichiers d'une base en cours d'écriture peut donner une sauvegarde inutilisable. J'utilise un export SQL cohérent à la place.</dd>
+            <dt>Une image Docker qui n'existe plus</dt>
+            <dd>MinIO a cessé de publier ses images fin 2025. J'ai utilisé une image alternative, acceptable dans un laboratoire isolé.</dd>
+          </dl>
+        </div>
+
+        <div class="block ink s5">
+          <h3>Compétences du bloc 1</h3>
+          <ul class="lines">
+            <li>Gérer le patrimoine informatique</li>
+            <li>Répondre aux incidents et aux demandes</li>
+            <li>Développer la présence en ligne</li>
+            <li>Travailler en mode projet</li>
+            <li>Mettre à disposition un service</li>
+            <li>Organiser son développement professionnel</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>Ce que j'en retiens</h3>
+          <p><span class="todo">À écrire avec tes mots : ce que tu as appris, ce qui a été le plus difficile, ce que tu ferais différemment.</span></p>
+        </div>
+
+        <a class="block next" href="projet-zerostart.html">
+          <span class="soft">Projet suivant</span>
+          <strong>ZeroStart, le Zero Trust pour les PME</strong>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="big" aria-hidden="true">Mathis Lemarié</p>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Mathis Lemarié</span>
+      <a href="#contenu">Revenir en haut</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Image agrandie">
+    <button type="button" class="close">Fermer</button>
+    <img src="" alt="" />
+  </dialog>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/fond.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/projet.js"></script>
+</body>
+</html>

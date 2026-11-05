@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroStart, un accès Zero Trust pour les PME, projet de Mathis Lemarié</title>
+  <meta name="description" content="Projet personnel : remplacer le VPN d'une PME par un accès Zero Trust (ZTNA) avec OPNsense, Authentik, Traefik et NetBird, monté en laboratoire sur quatre machines virtuelles." />
+  <link rel="canonical" href="https://ekipadonf.github.io/portfolio-e5/projet-zerostart.html" />
+  <meta name="theme-color" content="#eef1ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1715" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://ekipadonf.github.io/portfolio-e5/projet-zerostart.html" />
+  <meta property="og:title" content="ZeroStart, un accès Zero Trust pour les PME, projet de Mathis Lemarié" />
+  <meta property="og:description" content="OPNsense, Authentik, Traefik et NetBird : passer du VPN au Zero Trust, en laboratoire." />
+  <meta property="og:image" content="https://ekipadonf.github.io/portfolio-e5/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>(function () { var d = document.documentElement, t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; d.dataset.theme = t; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim"); })();</script>
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="index.html#projets">Retour aux projets</a>
+      <a class="name" href="index.html">Mathis Lemarié</a>
+      <button class="theme-toggle" type="button" aria-label="Mode sombre" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="wrap project-hero">
+      <p class="context">Projet personnel, octobre 2026, en cours</p>
+      <h1 class="vt-zerostart">ZeroStart, le Zero Trust pour les PME</h1>
+      <p class="lead">Remplacer le VPN d'une petite entreprise par un accès où chaque salarié n'atteint que les applications de son groupe, après avoir prouvé son identité.</p>
+    </section>
+
+    <div class="wrap">
+      <div class="blocks">
+        <div class="block s7">
+          <h3>Le problème</h3>
+          <p>
+            La plupart des PME donnent l'accès à distance par un VPN classique. Une fois connecté, un salarié voit tout le réseau interne :
+            un seul poste piraté devient une porte d'entrée vers tous les serveurs. Le VPN oblige aussi à ouvrir un port visible depuis Internet.
+          </p>
+          <p>
+            Avec le <strong>Zero Trust</strong>, chaque accès est vérifié : identité avec double authentification, état de l'appareil,
+            droit sur l'application demandée. Le reste du réseau devient invisible.
+          </p>
+        </div>
+
+        <div class="block ink s5">
+          <h3>Le projet</h3>
+          <dl class="pairs stack">
+            <dt>Cible</dt><dd>PME de 5 à 50 personnes, sans informaticien à plein temps</dd>
+            <dt>Briques</dt><dd>OPNsense, Authentik, Traefik, NetBird, Docker</dd>
+            <dt>Laboratoire</dt><dd>4 machines virtuelles sous VMware Workstation</dd>
+          </dl>
+          <p class="soft-on-ink">Ce projet prolonge ma <a href="index.html#veille">veille sur le Zero Trust</a> et mon travail sur les VPN WireGuard chez SIPCO.</p>
+        </div>
+
+        <div class="block">
+          <h3>L'architecture du laboratoire</h3>
+          <div class="archi four">
+            <div class="machine">
+              <p class="m-name">OPSENSE</p>
+              <p class="m-os">OPNsense 26.7, LAN 10.10.10.1</p>
+              <ul class="lines">
+                <li>Pare-feu et routeur</li>
+                <li>DHCP et DNS (Unbound)</li>
+                <li>Seule machine reliée à l'extérieur</li>
+              </ul>
+            </div>
+            <div class="machine main">
+              <p class="m-name">SRV-ZT</p>
+              <p class="m-os">Debian 13 et Docker, 10.10.10.10</p>
+              <ul class="lines">
+                <li>Traefik, reverse proxy HTTPS</li>
+                <li>Authentik, identité et 2FA</li>
+                <li>NetBird, réseau Zero Trust (à venir)</li>
+              </ul>
+            </div>
+            <div class="machine">
+              <p class="m-name">SRV-INTRANET</p>
+              <p class="m-os">Debian 13, 10.10.10.20</p>
+              <ul class="lines">
+                <li>Serveur interne à protéger</li>
+                <li>Futur connecteur vers le LAN</li>
+              </ul>
+            </div>
+            <div class="machine">
+              <p class="m-name">CLIENT-PC</p>
+              <p class="m-os">Debian 13 et Xfce, DHCP</p>
+              <ul class="lines">
+                <li>Poste d'un salarié</li>
+                <li>Administration de SRV-ZT en SSH</li>
+              </ul>
+            </div>
+          </div>
+          <ul class="flows">
+            <li>Toutes les machines sont sur un réseau privé et sortent sur Internet par le pare-feu.</li>
+            <li>Le pare-feu redirige uniquement le port 443 (HTTPS) et le port 3478 (STUN) vers SRV-ZT.</li>
+            <li>Traefik reçoit tout le HTTPS et l'envoie au bon service selon le nom demandé.</li>
+            <li>Authentik dira à NetBird qui a le droit de se connecter, et à quoi.</li>
+          </ul>
+        </div>
+
+        <div class="block s6">
+          <h3>Pare-feu et réseau</h3>
+          <p>
+            OPNsense sépare le LAN (10.10.10.0/24) du réseau extérieur, distribue les adresses et sert de DNS.
+            Le nom <strong>zerostart.duckdns.org</strong> pointe vers le pare-feu, et un split DNS envoie directement les postes du LAN vers SRV-ZT.
+          </p>
+        </div>
+        <div class="block s6">
+          <h3>Identité et HTTPS</h3>
+          <p>
+            Authentik tourne dans Docker avec trois groupes : admins-it, compta et employes. Traefik obtient un certificat
+            Let's Encrypt pour <strong>*.zerostart.duckdns.org</strong> par un challenge DNS, qui fonctionne même sans serveur joignable depuis Internet.
+          </p>
+        </div>
+
+        <figure class="block figure proof-out">
+          <pre>Ports redirigés par le pare-feu vers SRV-ZT (10.10.10.10)
+443   TCP  HTTPS : Authentik, puis NetBird, via Traefik
+3478  UDP  STUN : pour que les clients NetBird trouvent leur chemin
+
+Traefik (extrait de docker-compose.yml)
+  image: traefik:v3.6
+  --entrypoints.websecure.address=:443
+  --certificatesresolvers.le.acme.dnschallenge.provider=duckdns</pre>
+          <figcaption>Seuls deux ports sont ouverts, et tout le trafic web passe par un seul point d'entrée chiffré.</figcaption>
+        </figure>
+
+        <div class="block">
+          <h3>Problèmes rencontrés et solutions</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Problème</th><th>Cause</th><th>Solution</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Pas de réseau entre les machines</td><td>Chaque machine n'avait qu'une carte NAT</td><td>Un réseau privé commun, la carte NAT seulement sur le pare-feu</td></tr>
+                <tr><td>OPNsense ne s'installe pas</td><td>Mémoire réglée à 256 Mo</td><td>Passage à 2 Go</td></tr>
+                <tr><td>HTTPS injoignable depuis Windows alors que la redirection est bonne</td><td>Le pare-feu renvoyait les réponses vers la mauvaise passerelle (reply-to)</td><td>Option « Disable reply-to », propre à ce laboratoire</td></tr>
+                <tr><td>Le site DuckDNS répond mal</td><td>Interface web instable</td><td>Mise à jour de l'adresse par l'URL de l'API</td></tr>
+                <tr><td>Machines bloquées après un plantage du PC</td><td>Fichiers de verrouillage VMware restés en place</td><td>Suppression des verrous, machines éteintes</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="block s7">
+          <h3>Avancement</h3>
+          <ul class="lines progress">
+            <li class="done">Cahier des charges et maquette de l'interface</li>
+            <li class="done">Laboratoire VMware et pare-feu OPNsense</li>
+            <li class="done">Serveur Debian, Docker et Authentik</li>
+            <li class="done">DuckDNS, split DNS et redirections de ports</li>
+            <li class="done">Traefik et certificat HTTPS</li>
+            <li>NetBird relié à Authentik, connecteur vers le LAN</li>
+            <li>Règles d'accès par groupe et double authentification</li>
+            <li>Audit avant / après avec nmap</li>
+            <li>Automatisation : script d'installation et interface web</li>
+          </ul>
+        </div>
+
+        <div class="block ink s5">
+          <h3>Compétences du bloc 1</h3>
+          <ul class="lines">
+            <li>Gérer le patrimoine informatique</li>
+            <li>Répondre aux incidents et aux demandes</li>
+            <li>Travailler en mode projet</li>
+            <li>Mettre à disposition un service</li>
+            <li>Organiser son développement professionnel</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>Ce que j'en retiens</h3>
+          <p><span class="todo">À écrire avec tes mots : pourquoi ce projet, ce que tu as appris, ce qui a été le plus difficile.</span></p>
+        </div>
+
+        <a class="block next" href="projet-pxe.html">
+          <span class="soft">Projet suivant</span>
+          <strong>Dépanner les PC par le réseau</strong>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="big" aria-hidden="true">Mathis Lemarié</p>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Mathis Lemarié</span>
+      <a href="#contenu">Revenir en haut</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Image agrandie">
+    <button type="button" class="close">Fermer</button>
+    <img src="" alt="" />
+  </dialog>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/fond.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/projet.js"></script>
+</body>
+</html>

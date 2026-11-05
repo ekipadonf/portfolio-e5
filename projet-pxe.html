@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démarrage réseau PXE avec iVentoy, projet de Mathis Lemarié</title>
+  <meta name="description" content="Projet en entreprise chez SIPCO : remplacer les clés USB de dépannage de l'atelier par un démarrage réseau PXE avec iVentoy, validé en laboratoire en BIOS, UEFI et Secure Boot." />
+  <link rel="canonical" href="https://ekipadonf.github.io/portfolio-e5/projet-pxe.html" />
+  <meta name="theme-color" content="#eef1ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1715" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://ekipadonf.github.io/portfolio-e5/projet-pxe.html" />
+  <meta property="og:title" content="Démarrage réseau PXE avec iVentoy, projet de Mathis Lemarié" />
+  <meta property="og:description" content="Remplacer les clés USB de dépannage par un démarrage par le réseau, sans toucher au DHCP de l'entreprise." />
+  <meta property="og:image" content="https://ekipadonf.github.io/portfolio-e5/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>(function () { var d = document.documentElement, t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; d.dataset.theme = t; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("anim"); })();</script>
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="index.html#projets">Retour aux projets</a>
+      <a class="name" href="index.html">Mathis Lemarié</a>
+      <button class="theme-toggle" type="button" aria-label="Mode sombre" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="wrap project-hero">
+      <p class="context">Projet réalisé chez SIPCO, novembre 2026, phase de laboratoire</p>
+      <h1 class="vt-pxe">Dépanner les PC par le réseau</h1>
+      <p class="lead">Remplacer les clés USB de dépannage de l'atelier par un menu de démarrage réseau, sans toucher au DHCP de l'entreprise.</p>
+    </section>
+
+    <div class="wrap">
+      <div class="blocks">
+        <div class="block s7">
+          <h3>Le besoin</h3>
+          <p>
+            À l'atelier, les PC des clients sont dépannés ou réinstallés avec des clés USB Ventoy, qui contiennent des ISO
+            d'installation et d'outils. Chaque clé doit être mise à jour une par une, et elles finissent par se perdre ou s'user.
+          </p>
+          <p>
+            Avec le <strong>démarrage PXE</strong>, le PC démarre directement par sa carte réseau sur un menu servi par un serveur :
+            toutes les ISO sont au même endroit, et une mise à jour profite tout de suite à tout l'atelier.
+          </p>
+        </div>
+
+        <div class="block ink s5">
+          <h3>Le projet</h3>
+          <dl class="pairs stack">
+            <dt>Solution</dt><dd>iVentoy en mode proxyDHCP, sur Debian 13</dd>
+            <dt>Contrainte</dt><dd>Ne rien changer au DHCP de l'entreprise</dd>
+            <dt>Avancement</dt><dd>Validé en laboratoire, mise en production à préparer</dd>
+          </dl>
+        </div>
+
+        <div class="block">
+          <h3>Le laboratoire</h3>
+          <div class="archi">
+            <div class="machine">
+              <p class="m-name">SRV-PXE01</p>
+              <p class="m-os">Debian 13, 10.10.10.10</p>
+              <ul class="lines">
+                <li>Joue le DHCP de l'entreprise (dnsmasq)</li>
+                <li>Routeur et pare-feu nftables</li>
+                <li>nginx pour l'installation automatique</li>
+              </ul>
+            </div>
+            <div class="machine main">
+              <p class="m-name">SRV-IVENTOY</p>
+              <p class="m-os">Debian 13, 10.10.10.20</p>
+              <ul class="lines">
+                <li>iVentoy en mode proxyDHCP</li>
+                <li>Menu de démarrage réseau</li>
+                <li>ISO Linux, Windows et dépannage</li>
+              </ul>
+            </div>
+            <div class="machine">
+              <p class="m-name">Client</p>
+              <p class="m-os">Machine virtuelle, BIOS ou UEFI</p>
+              <ul class="lines">
+                <li>Le PC à dépanner</li>
+                <li>Une seule carte, sur le réseau du labo</li>
+                <li>Secure Boot laissé actif</li>
+              </ul>
+            </div>
+          </div>
+          <ul class="flows">
+            <li>Le client demande une adresse : le DHCP de l'entreprise la lui donne, sans rien savoir du PXE.</li>
+            <li>En même temps, iVentoy répond en proxyDHCP avec seulement les informations de démarrage.</li>
+            <li>Le client télécharge le menu iVentoy et démarre l'ISO choisie.</li>
+            <li>Le réseau du labo est isolé : rien n'est exposé vers l'extérieur.</li>
+          </ul>
+        </div>
+
+        <div class="block s6">
+          <h3>Comprendre avant d'utiliser un outil</h3>
+          <p>
+            Avant iVentoy, j'ai monté un PXE « à la main » avec dnsmasq et TFTP. Il démarre en BIOS, en UEFI et avec le Secure Boot,
+            et il installe même Debian sans aucune question grâce à un fichier preseed. C'est ce qui m'a permis de comprendre ce qu'iVentoy fait pour moi.
+          </p>
+        </div>
+        <div class="block s6">
+          <h3>Pourquoi le proxyDHCP</h3>
+          <p>
+            En production, le DHCP appartient au réseau de l'entreprise et le modifier présente un risque. En mode proxyDHCP,
+            iVentoy ajoute seulement les informations de démarrage : le serveur peut être ajouté ou retiré sans rien casser.
+          </p>
+        </div>
+
+        <div class="block">
+          <h3>Résultats des tests</h3>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Test</th><th>Résultat</th></tr></thead>
+              <tbody>
+                <tr><td>PXE dnsmasq en BIOS, UEFI et UEFI avec Secure Boot</td><td>Validé</td></tr>
+                <tr><td>Installation de Debian par preseed, sans aucune question</td><td>Validé (clavier resté en QWERTY, à corriger)</td></tr>
+                <tr><td>iVentoy, client BIOS, DHCP sans option de démarrage</td><td>Validé : menu affiché, ISO Debian démarrée</td></tr>
+                <tr><td>iVentoy, client UEFI avec Secure Boot actif</td><td>Validé : ISO Debian démarrée sans désactiver le Secure Boot</td></tr>
+                <tr><td>Outils de dépannage et installation de Windows 11</td><td>À tester</td></tr>
+                <tr><td>Démarrage automatique d'iVentoy au redémarrage du serveur</td><td>À faire</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="block s7">
+          <h3>Problèmes rencontrés et solutions</h3>
+          <dl class="pairs stack qa">
+            <dt>Le transfert d'une ISO échoue sur Debian 13</dt>
+            <dd>Le dossier /tmp y est en mémoire vive, limité à la moitié de la RAM. Les ISO sont maintenant copiées sur le disque.</dd>
+            <dt>Un réglage réseau ignoré</dt>
+            <dd>Debian 13 ne lit plus /etc/sysctl.conf. Le routage est activé dans un fichier de /etc/sysctl.d/.</dd>
+            <dt>Le menu iVentoy n'apparaît pas</dt>
+            <dd>Le service écoutait sur la carte d'administration au lieu de celle du labo. J'ai sélectionné la bonne carte.</dd>
+            <dt>Le démarrage UEFI demande plus que le BIOS</dt>
+            <dd>En UEFI, le chargeur GRUB doit être trouvé à la racine du serveur TFTP : j'y ai ajouté des liens vers ses fichiers.</dd>
+          </dl>
+        </div>
+
+        <div class="block ink s5">
+          <h3>Avant la mise en production</h3>
+          <ul class="lines">
+            <li>Identifier le type de DHCP de l'entreprise</li>
+            <li>Limiter l'interface d'administration au poste de l'administrateur</li>
+            <li>Vérifier les licences des outils de dépannage</li>
+            <li>Étudier la partie propriétaire d'iVentoy et ses failles connues</li>
+            <li>Garder les clés USB pour les portables sans prise réseau</li>
+          </ul>
+          <p class="soft-on-ink">Ces points sont à valider avec mon responsable.</p>
+        </div>
+
+        <div class="block">
+          <h3>Ce que j'en retiens</h3>
+          <p><span class="todo">À écrire avec tes mots : ce que tu as appris, ce qui a été le plus difficile, ce que le projet va changer pour l'atelier.</span></p>
+        </div>
+
+        <a class="block next" href="projet-datto.html">
+          <span class="soft">Projet suivant</span>
+          <strong>Infogérance avec Datto RMM</strong>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="big" aria-hidden="true">Mathis Lemarié</p>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Mathis Lemarié</span>
+      <a href="#contenu">Revenir en haut</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Image agrandie">
+    <button type="button" class="close">Fermer</button>
+    <img src="" alt="" />
+  </dialog>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/fond.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/projet.js"></script>
+</body>
+</html>
